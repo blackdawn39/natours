@@ -28,6 +28,7 @@ Breakpoint seçenekleri:
 - tab-port     600 - 900px
 - tab-land     900 - 1200px
 - big-desktop  1800px +
+- short-desktop  900px'ten geniş ama 760px'ten kısa ekran (küçük laptop)
 */
 @mixin respond($breakpoint) {
     @if $breakpoint == phone {
@@ -44,6 +45,10 @@ Breakpoint seçenekleri:
         }
     } @else if $breakpoint == big-desktop {
         @media only screen and (width >= 112.5em) {
+            @content;
+        }
+    } @else if $breakpoint == short-desktop {
+        @media only screen and (width > 56.25em) and (height <= 47.5em) and (hover: hover) {
             @content;
         }
     } @else {

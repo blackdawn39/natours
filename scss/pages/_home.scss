@@ -44,6 +44,15 @@
     @include respond(tab-port) {
         padding-bottom: 10rem;
     }
+
+    // Küçük laptop: başlık + kartlar tek ekrana sığsın
+    @include respond(short-desktop) {
+        scroll-margin-top: $anchor-offset-short - 25rem;
+
+        .u-margin-bottom-big {
+            margin-bottom: 4rem !important;
+        }
+    }
 }
 
 .section-stories {

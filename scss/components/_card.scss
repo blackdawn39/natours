@@ -161,6 +161,34 @@
         }
     }
 
+    // Küçük laptop: başlık ve kartlar birlikte ekrana sığsın diye kart kısalır
+    @include respond(short-desktop) {
+        &,
+        &__side {
+            height: 44rem;
+        }
+
+        &__picture {
+            height: 18rem;
+        }
+
+        &__heading {
+            top: 7.5rem;
+        }
+
+        &__details {
+            padding: 2rem 3rem;
+
+            li {
+                padding: 0.7rem;
+            }
+        }
+
+        &__price-box {
+            margin-bottom: 5rem;
+        }
+    }
+
     // Dokunmatik ekranlar ve tabletler: kart dönmez, iki yüz alt alta gösterilir
     @media only screen and (width <= 56.25em), only screen and (hover: none) {
         height: auto;
