@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 @mixin abs-center {
     position: absolute;
     top: 50%;
@@ -46,5 +48,18 @@ Breakpoint seçenekleri:
         }
     } @else {
         @error "Bilinmeyen breakpoint: #{$breakpoint}";
+    }
+}
+
+// Bölüm üst boşluğu + link ile gelindiğinde durulacak yer.
+// Sayfa, boşluğun başında değil içeriğin hemen üstünde durur.
+// Mobilde pay daha büyük: başlık sabit menü düğmelerinin altında kalmasın.
+@mixin section-padding-top($desktop, $tab-port) {
+    padding-top: $desktop;
+    scroll-margin-top: $anchor-offset - $desktop;
+
+    @include respond(tab-port) {
+        padding-top: $tab-port;
+        scroll-margin-top: $anchor-offset-small - $tab-port;
     }
 }
