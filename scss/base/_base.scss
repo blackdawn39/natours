@@ -1,0 +1,61 @@
+@use "../abstracts" as *;
+
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit;
+}
+
+html {
+    // 1rem = 10px. Tüm ölçüler rem olduğu için site breakpoint'lerde orantılı küçülür.
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+
+    @include respond(tab-land) {
+        font-size: 56.25%; // 1rem = 9px
+    }
+
+    @include respond(tab-port) {
+        font-size: 50%; // 1rem = 8px
+    }
+
+    @include respond(big-desktop) {
+        font-size: 75%; // 1rem = 12px
+    }
+}
+
+body {
+    box-sizing: border-box;
+    padding: 3rem;
+    background-color: var(--color-bg);
+    transition: background-color 0.3s;
+
+    @include respond(tab-port) {
+        padding: 0;
+    }
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+::selection {
+    background-color: $color-primary;
+    color: $color-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::after,
+    *::before {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,131 @@
+@use "sass:list";
+@use "../abstracts" as *;
+
+// TUR DETAY SAYFASI
+// <body class="tour-page tour-page--N"> turun renklerini CSS değişkeni olarak tanımlar;
+// sayfadaki tüm bileşenler (itinerary, checklist, cta...) bu iki renge göre boyanır.
+.tour-page {
+    @each $n, $theme in $tour-themes {
+        &--#{$n} {
+            --tour-light: #{list.nth($theme, 1)};
+            --tour-dark: #{list.nth($theme, 2)};
+        }
+    }
+
+    // Bölüm başlıkları da turun renginde
+    .heading-secondary {
+        background-image: linear-gradient(to right, var(--tour-light), var(--tour-dark));
+    }
+}
+
+.tour-header {
+    position: relative;
+    height: 80vh;
+    min-height: 55rem;
+    background-size: cover;
+    background-position: center;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+
+    @each $n, $theme in $tour-themes {
+        &--#{$n} {
+            background-image:
+                linear-gradient(
+                    to right bottom,
+                    rgba(list.nth($theme, 1), 0.85),
+                    rgba(list.nth($theme, 2), 0.85)
+                ),
+                url(list.nth($theme, 3));
+        }
+    }
+
+    &__logo-box {
+        position: absolute;
+        top: 4rem;
+        left: 4rem;
+    }
+
+    &__logo {
+        display: block;
+        height: 3.5rem;
+        width: auto;
+    }
+
+    &__content {
+        @include abs-center;
+
+        width: 90%;
+        max-width: 80rem;
+        text-align: center;
+        color: $color-white;
+    }
+
+    &__back {
+        &:link,
+        &:visited {
+            display: inline-block;
+            margin-bottom: 3rem;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: $color-white;
+            text-decoration: none;
+            border-bottom: 1px solid rgba($color-white, 0.6);
+            transition: all 0.2s;
+        }
+
+        &:hover {
+            transform: translateX(-0.5rem);
+            border-bottom-color: $color-white;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $color-white;
+            outline-offset: 3px;
+        }
+    }
+
+    &__eyebrow {
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5rem;
+        margin-bottom: 1rem;
+        animation: move-in-left 1s ease-out;
+    }
+
+    &__title {
+        font-size: clamp(3.6rem, 2rem + 4vw, 6.5rem);
+        font-weight: 300;
+        line-height: 1.2;
+        text-transform: uppercase;
+        letter-spacing: clamp(0.3rem, 0.8vw, 1rem);
+        margin-bottom: 3rem;
+        animation: move-in-right 1s ease-out;
+    }
+
+    &__lead {
+        max-width: 60rem;
+        margin: 0 auto;
+        font-size: 1.8rem;
+        animation: move-in-bottom 0.8s ease-out 0.5s backwards;
+    }
+}
+
+.tour-section {
+    padding: 12rem 0;
+
+    @include respond(tab-port) {
+        padding: 8rem 0;
+    }
+
+    &--alt {
+        background-color: var(--color-bg-alt);
+        transition: background-color 0.3s;
+    }
+
+    // Eğik header'ın altına girer
+    &--first {
+        margin-top: -12vh;
+        padding-top: calc(12rem + 12vh);
+    }
+}

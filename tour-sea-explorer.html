@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Three easy days along a wild coastline: cliff-top trails, hidden coves and an afternoon of sea kayaking, with a cozy hotel waiting every evening."
+        />
+        <meta name="color-scheme" content="light dark" />
+        <!-- Bu dosya tools/build-tours.mjs tarafından üretildi. Değişiklik için data/tours.json'u düzenleyin. -->
+
+        <script>
+            (function () {
+                var root = document.documentElement;
+                var saved = null;
+                try {
+                    saved = localStorage.getItem("theme");
+                } catch (e) {}
+                var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                root.dataset.theme = saved || (dark ? "dark" : "light");
+                root.classList.add("js");
+            })();
+        </script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="preload" href="img/nat-5.webp" as="image" />
+
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="icon" type="image/png" href="img/favicon.png" />
+
+        <script src="js/script.js" defer></script>
+
+        <title>The Sea Explorer | Natours</title>
+    </head>
+    <body class="tour-page tour-page--1">
+        <div class="navigation">
+            <input
+                type="checkbox"
+                class="navigation__checkbox"
+                id="navi-toggle"
+                aria-label="Toggle navigation menu"
+            />
+            <label for="navi-toggle" class="navigation__button">
+                <span class="navigation__icon">&nbsp;</span>
+            </label>
+            <div class="navigation__background">&nbsp;</div>
+            <nav class="navigation__nav" aria-label="Main navigation">
+                <ul class="navigation__list">
+                    <li class="navigation__item">
+                        <a href="index.html#section-about" class="navigation__link"
+                            ><span>01</span>About Natours</a
+                        >
+                    </li>
+                    <li class="navigation__item">
+                        <a href="index.html#section-features" class="navigation__link"
+                            ><span>02</span>Your benefits</a
+                        >
+                    </li>
+                    <li class="navigation__item">
+                        <a href="index.html#section-tours" class="navigation__link"
+                            ><span>03</span>Popular tours</a
+                        >
+                    </li>
+                    <li class="navigation__item">
+                        <a href="index.html#section-stories" class="navigation__link"
+                            ><span>04</span>Stories</a
+                        >
+                    </li>
+                    <li class="navigation__item">
+                        <a href="index.html#section-book" class="navigation__link"><span>05</span>Book now</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg
+                class="theme-toggle__moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+                class="theme-toggle__sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <circle cx="12" cy="12" r="5" />
+                <path
+                    d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                />
+            </svg>
+        </button>
+
+        <header class="tour-header tour-header--1">
+            <a href="index.html" class="tour-header__logo-box" aria-label="Natours home">
+                <img
+                    src="img/logo-white.png"
+                    alt="Natours logo"
+                    class="tour-header__logo"
+                    width="195"
+                    height="100"
+                />
+            </a>
+            <div class="tour-header__content">
+                <a href="index.html#section-tours" class="tour-header__back">&larr; All tours</a>
+                <p class="tour-header__eyebrow">3 days &middot; Easy</p>
+                <h1 class="tour-header__title">The Sea Explorer</h1>
+                <p class="tour-header__lead">
+                    Three easy days along a wild coastline: cliff-top trails, hidden coves and an afternoon of
+                    sea kayaking, with a cozy hotel waiting every evening.
+                </p>
+            </div>
+        </header>
+
+        <main>
+            <!-- OVERVIEW -->
+            <section class="tour-section tour-section--alt tour-section--first">
+                <div class="row grid grid--2-cols">
+                    <div data-reveal>
+                        <h2 class="heading-tertiary u-margin-bottom-small">Quick facts</h2>
+                        <dl class="facts">
+                            <div class="facts__item">
+                                <dt class="facts__label">Duration</dt>
+                                <dd class="facts__value">3 days</dd>
+                            </div>
+                            <div class="facts__item">
+                                <dt class="facts__label">Difficulty</dt>
+                                <dd class="facts__value">Easy</dd>
+                            </div>
+                            <div class="facts__item">
+                                <dt class="facts__label">Group size</dt>
+                                <dd class="facts__value">Up to 30 people</dd>
+                            </div>
+                            <div class="facts__item">
+                                <dt class="facts__label">Guides</dt>
+                                <dd class="facts__value">2 tour guides</dd>
+                            </div>
+                            <div class="facts__item">
+                                <dt class="facts__label">Accommodation</dt>
+                                <dd class="facts__value">Cozy seaside hotels</dd>
+                            </div>
+                            <div class="facts__item">
+                                <dt class="facts__label">Season</dt>
+                                <dd class="facts__value">May – October</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div data-reveal style="--reveal-delay: 0.15s">
+                        <h2 class="heading-tertiary u-margin-bottom-small">About this tour</h2>
+                        <p class="paragraph">
+                            The Sea Explorer is our most relaxed tour and a perfect first adventure. Daily
+                            walks are short and mostly flat, so there is always time for a swim, a long lunch
+                            or simply watching the waves.
+                        </p>
+                        <p class="paragraph">
+                            You carry only a small daypack. Your luggage is transferred between hotels, and
+                            every evening ends with a seafood dinner made from what the local fishermen
+                            brought in that morning.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ITINERARY -->
+            <section class="tour-section">
+                <div class="u-center-text u-margin-bottom-big" data-reveal>
+                    <h2 class="heading-secondary">Day by day</h2>
+                </div>
+                <div class="row">
+                    <ol class="itinerary">
+                        <li class="itinerary__day" data-reveal>
+                            <span class="itinerary__marker">Day 1</span>
+                            <h3 class="itinerary__title">Cliffs and coves</h3>
+                            <p class="itinerary__text">
+                                Meet your guides at the harbour in the morning and follow the coastal path to
+                                the famous rock arch. Picnic lunch on the beach and a relaxed afternoon swim
+                                before dinner at the hotel.
+                            </p>
+                        </li>
+                        <li class="itinerary__day" data-reveal>
+                            <span class="itinerary__marker">Day 2</span>
+                            <h3 class="itinerary__title">Sea kayaking</h3>
+                            <p class="itinerary__text">
+                                After a short safety briefing we paddle along the coast to sea caves you can
+                                only reach from the water. No experience is needed: every kayak is stable and
+                                our guides stay close.
+                            </p>
+                        </li>
+                        <li class="itinerary__day" data-reveal>
+                            <span class="itinerary__marker">Day 3</span>
+                            <h3 class="itinerary__title">Lighthouse walk</h3>
+                            <p class="itinerary__text">
+                                An early walk to the old lighthouse for sunrise, then breakfast with a view
+                                and a final easy trail back to the harbour. The tour ends around 14:00.
+                            </p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- GALLERY -->
+            <section class="tour-section tour-section--alt">
+                <div class="row">
+                    <div class="gallery" data-reveal>
+                        <figure class="gallery__item gallery__item--1">
+                            <img
+                                src="img/nat-5.webp"
+                                alt="Person standing on a rock arch above crashing waves"
+                                class="gallery__img"
+                                width="1000"
+                                height="667"
+                                loading="lazy"
+                            />
+                        </figure>
+                        <figure class="gallery__item gallery__item--2">
+                            <img
+                                src="img/nat-10.webp"
+                                alt="Calm bay surrounded by forested hills"
+                                class="gallery__img"
+                                width="1400"
+                                height="694"
+                                loading="lazy"
+                            />
+                        </figure>
+                        <figure class="gallery__item gallery__item--3">
+                            <img
+                                src="img/nat-8.webp"
+                                alt="Woman paddling a canoe on turquoise water"
+                                class="gallery__img"
+                                width="800"
+                                height="533"
+                                loading="lazy"
+                            />
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INCLUDED / BRING -->
+            <section class="tour-section">
+                <div class="row grid grid--2-cols">
+                    <div data-reveal>
+                        <h2 class="heading-tertiary u-margin-bottom-small">What's included</h2>
+                        <ul class="checklist">
+                            <li>2 nights in seaside hotels</li>
+                            <li>Breakfast and dinner every day</li>
+                            <li>Kayaks and all safety equipment</li>
+                            <li>2 certified local guides</li>
+                            <li>Luggage transfer between hotels</li>
+                        </ul>
+                    </div>
+                    <div data-reveal style="--reveal-delay: 0.15s">
+                        <h2 class="heading-tertiary u-margin-bottom-small">What to bring</h2>
+                        <ul class="checklist checklist--muted">
+                            <li>Comfortable walking shoes</li>
+                            <li>Swimsuit and towel</li>
+                            <li>Sun hat and sunscreen</li>
+                            <li>A light rain jacket</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="tour-section tour-section--cta">
+                <div class="row" data-reveal>
+                    <div class="cta">
+                        <h2 class="cta__title">Ready for your next adventure?</h2>
+                        <p class="cta__price">
+                            Only <strong class="cta__price-value">$300</strong> per person
+                        </p>
+                        <a href="index.html#section-book" class="btn btn--white">Book this tour</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OTHER TOURS -->
+            <section class="tour-section tour-section--alt">
+                <div class="u-center-text u-margin-bottom-big" data-reveal>
+                    <h2 class="heading-secondary">You might also like</h2>
+                </div>
+                <div class="row grid grid--2-cols">
+                    <a
+                        href="tour-forest-hiker.html"
+                        class="tour-link tour-link--2"
+                        data-reveal
+                        style="--reveal-delay: 0s"
+                    >
+                        <img
+                            src="img/nat-6.webp"
+                            alt=""
+                            class="tour-link__img"
+                            width="1000"
+                            height="667"
+                            loading="lazy"
+                        />
+                        <div class="tour-link__body">
+                            <h3 class="tour-link__name">The Forest Hiker</h3>
+                            <p class="tour-link__meta">7 days &middot; Medium &middot; from $600</p>
+                        </div>
+                    </a>
+                    <a
+                        href="tour-snow-adventurer.html"
+                        class="tour-link tour-link--3"
+                        data-reveal
+                        style="--reveal-delay: 0.15s"
+                    >
+                        <img
+                            src="img/nat-7.webp"
+                            alt=""
+                            class="tour-link__img"
+                            width="1000"
+                            height="667"
+                            loading="lazy"
+                        />
+                        <div class="tour-link__body">
+                            <h3 class="tour-link__name">The Snow Adventurer</h3>
+                            <p class="tour-link__meta">5 days &middot; Hard &middot; from $900</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer__logo-box">
+                <picture>
+                    <source
+                        srcset="img/logo-green-small-1x.png 1x, img/logo-green-small-2x.png 2x"
+                        media="(max-width: 37.5em)"
+                    />
+                    <img
+                        srcset="img/logo-green-1x.png 1x, img/logo-green-2x.png 2x"
+                        src="img/logo-green-2x.png"
+                        width="150"
+                        height="119"
+                        loading="lazy"
+                        alt="Natours logo"
+                        class="footer__logo"
+                    />
+                </picture>
+            </div>
+            <div class="row grid grid--2-cols">
+                <nav class="footer__navigation" aria-label="Footer navigation">
+                    <ul class="footer__list">
+                        <li class="footer__item">
+                            <a href="index.html#section-about" class="footer__link">Company</a>
+                        </li>
+                        <li class="footer__item">
+                            <a href="index.html#section-book" class="footer__link">Contact us</a>
+                        </li>
+                        <li class="footer__item">
+                            <a href="index.html#section-about" class="footer__link">Careers</a>
+                        </li>
+                        <li class="footer__item">
+                            <a href="index.html#section-tours" class="footer__link">All tours</a>
+                        </li>
+                    </ul>
+                </nav>
+                <p class="footer__copyright">
+                    Built by <a href="#" class="footer__link">Jonas Schmedtmann</a> for his online course
+                    <a href="#" class="footer__link">Advanced CSS and Sass</a>. Copyright &copy; by Jonas
+                    Schmedtmann. You are allowed to use this webpage for personal use, but not to claim it as
+                    your own design. A credit to the original author is highly appreciated.
+                </p>
+            </div>
+        </footer>
+    </body>
+</html>

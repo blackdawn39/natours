@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+// İşaretli liste: dahil olanlar (renkli ✓) ve getirilecekler (gri +)
+.checklist {
+    list-style: none;
+
+    li {
+        position: relative;
+        padding-left: 4rem;
+        font-size: $default-font-size;
+
+        &:not(:last-child) {
+            margin-bottom: 1.5rem;
+        }
+
+        &::before {
+            content: "\2713";
+            position: absolute;
+            top: 0.1rem;
+            left: 0;
+            display: grid;
+            place-items: center;
+            width: 2.4rem;
+            height: 2.4rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: $color-white;
+            background-image: linear-gradient(
+                to right bottom,
+                var(--tour-light, #{$color-primary-light}),
+                var(--tour-dark, #{$color-primary-dark})
+            );
+            border-radius: 50%;
+        }
+    }
+
+    &--muted li::before {
+        content: "+";
+        font-size: 1.6rem;
+        color: var(--color-text-strong);
+        background-image: none;
+        background-color: var(--color-border);
+    }
+}

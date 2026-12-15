@@ -1,0 +1,57 @@
+@use "../abstracts" as *;
+
+// İçerik kabı: maksimum genişlik + yatay ortalama
+.row {
+    max-width: $grid-width;
+    margin-inline: auto;
+
+    &:not(:last-child) {
+        margin-bottom: $gutter-vertical;
+
+        @include respond(tab-port) {
+            margin-bottom: $gutter-vertical-small;
+        }
+    }
+
+    @include respond(tab-port) {
+        max-width: 50rem;
+        padding-inline: 3rem;
+    }
+}
+
+// CSS Grid: kolon sayısı tek bir değişkenle belirlenir.
+// Float, clearfix ve calc() ile genişlik hesabı gerekmez.
+.grid {
+    --grid-cols: 1;
+
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    gap: $gutter-vertical-small $gutter-horizontal;
+
+    &--2-cols {
+        --grid-cols: 2;
+    }
+
+    &--3-cols {
+        --grid-cols: 3;
+    }
+
+    &--4-cols {
+        --grid-cols: 4;
+
+        @include respond(tab-land) {
+            --grid-cols: 2;
+        }
+    }
+
+    &--center {
+        align-items: center;
+    }
+
+    // Tablet ve telefonda her grid tek kolon
+    @include respond(tab-port) {
+        &[class*="--"] {
+            --grid-cols: 1;
+        }
+    }
+}

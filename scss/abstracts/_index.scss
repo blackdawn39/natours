@@ -1,0 +1,3 @@
+// Tüm partial'lar abstracts'ı tek satırla alır:  @use "../abstracts" as *;
+@forward "variables";
+@forward "mixins";

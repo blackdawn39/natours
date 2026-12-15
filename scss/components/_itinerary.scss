@@ -1,0 +1,66 @@
+@use "../abstracts" as *;
+
+// Gün gün program: solda renkli gün dairesi, aralarında dikey çizgi
+.itinerary {
+    max-width: 80rem;
+    margin: 0 auto;
+    list-style: none;
+
+    &__day {
+        position: relative;
+        min-height: 8rem;
+        padding-left: 11rem;
+
+        &:not(:last-child) {
+            padding-bottom: 5rem;
+        }
+
+        // Daireleri birleştiren çizgi
+        &:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            top: 8rem;
+            bottom: 0;
+            left: 3.9rem;
+            width: 2px;
+            background-color: var(--color-border);
+        }
+    }
+
+    &__marker {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: grid;
+        place-items: center;
+        width: 8rem;
+        height: 8rem;
+        padding: 1rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        text-transform: uppercase;
+        color: $color-white;
+        background-image: linear-gradient(
+            to right bottom,
+            var(--tour-light, #{$color-primary-light}),
+            var(--tour-dark, #{$color-primary-dark})
+        );
+        border-radius: 50%;
+        box-shadow: 0 1rem 2rem var(--shadow-color);
+    }
+
+    &__title {
+        margin-bottom: 1rem;
+        padding-top: 1.5rem;
+        font-size: 2rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--color-text-strong);
+    }
+
+    &__text {
+        font-size: $default-font-size;
+    }
+}

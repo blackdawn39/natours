@@ -1,0 +1,70 @@
+@use "../abstracts" as *;
+
+body {
+    font-family: Lato, sans-serif;
+    font-weight: 400;
+    font-size: $default-font-size;
+    line-height: 1.7;
+    color: var(--color-text);
+}
+
+// clamp(en küçük, ekrana göre akan değer, en büyük): breakpoint'e gerek kalmadan ölçeklenir
+.heading-primary {
+    color: $color-white;
+    text-transform: uppercase;
+    backface-visibility: hidden;
+    margin-bottom: 6rem;
+
+    &--main {
+        display: block;
+        font-size: clamp(4rem, 2.4rem + 3vw, 6rem);
+        font-weight: 400;
+        letter-spacing: clamp(1rem, 2.4vw, 3.5rem);
+        animation: move-in-left 1s ease-out;
+    }
+
+    &--sub {
+        display: block;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: clamp(0.5rem, 1.2vw, 1.75rem);
+        animation: move-in-right 1s ease-out;
+    }
+}
+
+.heading-secondary {
+    display: inline-block;
+    font-size: clamp(2.5rem, 1.6rem + 1.6vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    background-image: linear-gradient(to right, $color-primary-light, $color-primary-dark);
+    background-clip: text;
+    color: transparent;
+    transition:
+        transform 0.2s,
+        filter 0.2s;
+
+    // text-shadow KULLANMA: background-clip:text ile birlikte Chrome/Edge gölgeyi
+    // degrade yazının üstüne çizer ve hover animasyonu bitince yazı kaybolur.
+    // drop-shadow gölgeyi yazı çizildikten sonra arkasına ekler, çakışma olmaz.
+    &:hover {
+        transform: skewY(1.5deg) skewX(1.5deg) scale(1.1);
+        filter: drop-shadow(0.5rem 1rem 1rem rgba($color-black, 0.2));
+    }
+}
+
+.heading-tertiary {
+    font-size: $default-font-size;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text-strong);
+}
+
+.paragraph {
+    font-size: $default-font-size;
+
+    &:not(:last-child) {
+        margin-bottom: 3rem;
+    }
+}

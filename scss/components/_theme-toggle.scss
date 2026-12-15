@@ -1,0 +1,61 @@
+@use "../abstracts" as *;
+
+// Menü butonunun solunda duran açık/koyu tema düğmesi
+.theme-toggle {
+    position: fixed;
+    top: 7rem;
+    right: 15rem;
+    z-index: 2000;
+    display: none; // JS yoksa işlevsiz olduğu için gizli
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-text-strong);
+    background-color: var(--color-surface);
+    box-shadow: 0 1rem 3rem rgba($color-black, 0.15);
+    cursor: pointer;
+    transition:
+        transform 0.3s,
+        background-color 0.3s;
+
+    .js & {
+        display: grid;
+    }
+
+    @include respond(tab-port) {
+        top: 5rem;
+        right: 12.5rem;
+    }
+
+    @include respond(phone) {
+        top: 4rem;
+        right: 11.5rem;
+    }
+
+    &:hover {
+        transform: rotate(20deg) scale(1.08);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    svg {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+
+    &__sun {
+        display: none;
+    }
+
+    [data-theme="dark"] &__sun {
+        display: block;
+    }
+
+    [data-theme="dark"] &__moon {
+        display: none;
+    }
+}

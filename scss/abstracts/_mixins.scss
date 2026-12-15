@@ -1,0 +1,50 @@
+@mixin abs-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+// Ekranda görünmez ama klavye ve ekran okuyucu tarafından kullanılabilir
+@mixin visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+@mixin focus-ring {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/*
+Breakpoint seçenekleri:
+- phone        0 - 600px
+- tab-port     600 - 900px
+- tab-land     900 - 1200px
+- big-desktop  1800px +
+*/
+@mixin respond($breakpoint) {
+    @if $breakpoint == phone {
+        @media only screen and (width <= 37.5em) {
+            @content;
+        }
+    } @else if $breakpoint == tab-port {
+        @media only screen and (width <= 56.25em) {
+            @content;
+        }
+    } @else if $breakpoint == tab-land {
+        @media only screen and (width <= 75em) {
+            @content;
+        }
+    } @else if $breakpoint == big-desktop {
+        @media only screen and (width >= 112.5em) {
+            @content;
+        }
+    } @else {
+        @error "Bilinmeyen breakpoint: #{$breakpoint}";
+    }
+}

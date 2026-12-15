@@ -1,0 +1,211 @@
+[
+  {
+    "id": 1,
+    "slug": "sea-explorer",
+    "name": "The Sea Explorer",
+    "price": 300,
+    "duration": "3 days",
+    "difficulty": "Easy",
+    "groupSize": "Up to 30 people",
+    "guides": "2 tour guides",
+    "stay": "Cozy seaside hotels",
+    "season": "May – October",
+    "hero": { "src": "img/nat-5.webp", "alt": "Person standing on a rock arch above the sea" },
+    "lead": "Three easy days along a wild coastline: cliff-top trails, hidden coves and an afternoon of sea kayaking, with a cozy hotel waiting every evening.",
+    "about": [
+      "The Sea Explorer is our most relaxed tour and a perfect first adventure. Daily walks are short and mostly flat, so there is always time for a swim, a long lunch or simply watching the waves.",
+      "You carry only a small daypack. Your luggage is transferred between hotels, and every evening ends with a seafood dinner made from what the local fishermen brought in that morning."
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Cliffs and coves",
+        "text": "Meet your guides at the harbour in the morning and follow the coastal path to the famous rock arch. Picnic lunch on the beach and a relaxed afternoon swim before dinner at the hotel."
+      },
+      {
+        "day": "Day 2",
+        "title": "Sea kayaking",
+        "text": "After a short safety briefing we paddle along the coast to sea caves you can only reach from the water. No experience is needed: every kayak is stable and our guides stay close."
+      },
+      {
+        "day": "Day 3",
+        "title": "Lighthouse walk",
+        "text": "An early walk to the old lighthouse for sunrise, then breakfast with a view and a final easy trail back to the harbour. The tour ends around 14:00."
+      }
+    ],
+    "included": [
+      "2 nights in seaside hotels",
+      "Breakfast and dinner every day",
+      "Kayaks and all safety equipment",
+      "2 certified local guides",
+      "Luggage transfer between hotels"
+    ],
+    "bring": [
+      "Comfortable walking shoes",
+      "Swimsuit and towel",
+      "Sun hat and sunscreen",
+      "A light rain jacket"
+    ],
+    "gallery": [
+      {
+        "src": "img/nat-5.webp",
+        "w": 1000,
+        "h": 667,
+        "alt": "Person standing on a rock arch above crashing waves"
+      },
+      { "src": "img/nat-10.webp", "w": 1400, "h": 694, "alt": "Calm bay surrounded by forested hills" },
+      { "src": "img/nat-8.webp", "w": 800, "h": 533, "alt": "Woman paddling a canoe on turquoise water" }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "forest-hiker",
+    "name": "The Forest Hiker",
+    "price": 600,
+    "duration": "7 days",
+    "difficulty": "Medium",
+    "groupSize": "Up to 40 people",
+    "guides": "6 tour guides",
+    "stay": "Provided tents",
+    "season": "June – September",
+    "hero": { "src": "img/nat-6.webp", "alt": "Green mountain valley with pine forest" },
+    "lead": "A week deep in ancient forest: river valleys, granite cliffs and ridge-top sunrises, with nights around the campfire under the stars.",
+    "about": [
+      "The Forest Hiker follows old trails through one of the largest untouched forests on the continent. You walk 10 to 18 km a day with a light daypack, while our support team moves the camp equipment.",
+      "Along the way our guides teach you how to read a map, navigate with a compass and cook a proper meal over the fire. By the end of the week you will feel at home in the wild."
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Into the valley",
+        "text": "Meet at the trailhead for a gear check, then an easy 8 km walk along the river to our first camp. Welcome dinner around the campfire."
+      },
+      {
+        "day": "Day 2–3",
+        "title": "Granite cliffs",
+        "text": "Two days of walking below towering granite walls, with swims in clear river pools. Your guides introduce map reading and compass navigation."
+      },
+      {
+        "day": "Day 4",
+        "title": "Rest day at the lake",
+        "text": "Sleep in, join an optional short walk or simply relax by the water. In the afternoon: a campfire cooking class with local ingredients."
+      },
+      {
+        "day": "Day 5–6",
+        "title": "The high ridge",
+        "text": "The longest stage of the tour climbs out of the forest onto an open ridge. We camp high, so you can wake up to the sunrise above the clouds."
+      },
+      {
+        "day": "Day 7",
+        "title": "Back to the trailhead",
+        "text": "A gentle descent through the forest, a farewell lunch and a transfer to the nearest town in the afternoon."
+      }
+    ],
+    "included": [
+      "Tents, sleeping mats and cooking gear",
+      "All meals on the trail",
+      "6 guides, all trained in first aid",
+      "Support team that moves the camp",
+      "Transfer back to town on day 7"
+    ],
+    "bring": [
+      "Broken-in hiking boots",
+      "Sleeping bag rated to 5 °C",
+      "Daypack of 25–35 litres",
+      "Headlamp and water bottle"
+    ],
+    "gallery": [
+      {
+        "src": "img/nat-1-large.webp",
+        "w": 1000,
+        "h": 667,
+        "alt": "River in a forest valley below granite cliffs"
+      },
+      {
+        "src": "img/nat-3-large.webp",
+        "w": 1000,
+        "h": 667,
+        "alt": "Hiker walking on a grassy ridge at sunrise"
+      },
+      {
+        "src": "img/nat-9.webp",
+        "w": 800,
+        "h": 550,
+        "alt": "Hiker looking at a mountain peak above the clouds"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "snow-adventurer",
+    "name": "The Snow Adventurer",
+    "price": 900,
+    "duration": "5 days",
+    "difficulty": "Hard",
+    "groupSize": "Up to 15 people",
+    "guides": "3 tour guides",
+    "stay": "Expedition tents",
+    "season": "January – March",
+    "hero": { "src": "img/nat-7.webp", "alt": "Hiker climbing a snowy slope between mountains" },
+    "lead": "Five demanding days in the high mountains: snowshoe ascents, frozen lakes and nights in expedition tents, for experienced adventurers.",
+    "about": [
+      "The Snow Adventurer is our most challenging tour. Days are long, temperatures drop well below zero and the reward is a winter landscape very few people ever get to see.",
+      "Groups are small and our mountain guides are certified for winter conditions. You need good fitness and previous experience of winter hiking; we will ask about it when you book."
+    ],
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Base camp",
+        "text": "Meet in the mountain village for avalanche safety training, then snowshoe for three hours to our base camp in a sheltered valley."
+      },
+      {
+        "day": "Day 2",
+        "title": "The frozen lake",
+        "text": "Traverse to a high turquoise lake under snow-covered peaks. In the afternoon, learn how to build an emergency snow shelter."
+      },
+      {
+        "day": "Day 3",
+        "title": "Summit day",
+        "text": "A pre-dawn start for the ascent to a 2,800 m viewpoint. Your guides rope the group together on the steepest sections."
+      },
+      {
+        "day": "Day 4",
+        "title": "Ridge traverse",
+        "text": "Cross the long ridge with panoramic views in every direction, then descend to a quiet camp among snow-covered pines."
+      },
+      {
+        "day": "Day 5",
+        "title": "Descent",
+        "text": "Walk down through the winter forest to the village, followed by a sauna and a well-earned farewell dinner."
+      }
+    ],
+    "included": [
+      "Expedition tents and winter sleeping bags",
+      "Snowshoes, poles and avalanche transceivers",
+      "All meals and hot drinks",
+      "3 certified mountain guides",
+      "Sauna and farewell dinner"
+    ],
+    "bring": [
+      "Insulated waterproof boots",
+      "Warm layers and a down jacket",
+      "Goggles and two pairs of gloves",
+      "Previous winter hiking experience"
+    ],
+    "gallery": [
+      {
+        "src": "img/nat-7.webp",
+        "w": 1000,
+        "h": 646,
+        "alt": "Hiker climbing a snowy slope between mountains"
+      },
+      { "src": "img/nat-4.webp", "w": 1600, "h": 900, "alt": "Turquoise lake below snow-covered peaks" },
+      {
+        "src": "img/nat-6.webp",
+        "w": 1000,
+        "h": 667,
+        "alt": "Mountain valley with pine forest and distant snowy peaks"
+      }
+    ]
+  }
+]

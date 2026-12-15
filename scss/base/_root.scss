@@ -1,0 +1,62 @@
+@use "../abstracts" as *;
+
+// TEMA DEĞİŞKENLERİ
+// Marka renkleri (yeşil/turuncu/mavi gradyanlar) iki temada da aynı kalır ve Sass
+// değişkeni olarak durur. Temaya göre değişen yüzey/metin renkleri CSS değişkenidir.
+
+@mixin light-theme {
+    color-scheme: light;
+
+    --color-bg: #{$color-white};
+    --color-bg-alt: #{$color-grey-light-1};
+    --color-surface: #{$color-white};
+    --color-surface-soft: #{rgba($color-white, 0.6)};
+    --color-surface-glass: #{rgba($color-white, 0.8)};
+    --color-surface-strong: #{rgba($color-white, 0.9)};
+    --color-input-bg: #{rgba($color-white, 0.5)};
+    --color-text: #{$color-grey-dark};
+    --color-text-strong: #{$color-grey-dark-3};
+    --color-text-muted: #{$color-grey-dark-2};
+    --color-border: #{$color-grey-light-2};
+    --color-footer-bg: #{$color-grey-dark-3};
+    --color-footer-text: #{$color-grey-light-1};
+    --color-focus: #{$color-primary-dark};
+    --shadow-color: #{rgba($color-black, 0.15)};
+    --video-opacity: 0.15;
+}
+
+@mixin dark-theme {
+    color-scheme: dark;
+
+    --color-bg: #16181a;
+    --color-bg-alt: #1d2023;
+    --color-surface: #26292d;
+    --color-surface-soft: rgb(38 41 45 / 80%);
+    --color-surface-glass: rgb(38 41 45 / 88%);
+    --color-surface-strong: rgb(29 32 35 / 93%);
+    --color-input-bg: rgb(255 255 255 / 7%);
+    --color-text: #b4b9bf;
+    --color-text-strong: #eceef0;
+    --color-text-muted: #80868c;
+    --color-border: #34383d;
+    --color-footer-bg: #0e1011;
+    --color-footer-text: #eceef0;
+    --color-focus: #{$color-primary-light};
+    --shadow-color: rgb(0 0 0 / 45%);
+    --video-opacity: 0.08;
+}
+
+:root {
+    @include light-theme;
+}
+
+:root[data-theme="dark"] {
+    @include dark-theme;
+}
+
+// JavaScript kapalıysa sistem temasını takip et
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        @include dark-theme;
+    }
+}

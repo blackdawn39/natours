@@ -1,0 +1,37 @@
+// Giriş dosyası. Derleme çıktısı: css/style.css (npm run build)
+// Not: abstracts (değişkenler, mixin'ler) burada yüklenmez; her partial kendisi @use eder.
+
+// BASE
+@use "scss/base/root";
+@use "scss/base/animation";
+@use "scss/base/base";
+@use "scss/base/typography";
+@use "scss/base/utilities";
+@use "scss/base/icons";
+
+// COMPONENTS
+@use "scss/components/button";
+@use "scss/components/composition";
+@use "scss/components/feature-box";
+@use "scss/components/card";
+@use "scss/components/story";
+@use "scss/components/bg-video";
+@use "scss/components/form";
+@use "scss/components/popup";
+@use "scss/components/theme-toggle";
+@use "scss/components/facts";
+@use "scss/components/itinerary";
+@use "scss/components/gallery";
+@use "scss/components/checklist";
+@use "scss/components/cta";
+@use "scss/components/tour-link";
+
+// LAYOUT
+@use "scss/layout/header";
+@use "scss/layout/grid";
+@use "scss/layout/footer";
+@use "scss/layout/navigation";
+
+// PAGES
+@use "scss/pages/home";
+@use "scss/pages/tour";

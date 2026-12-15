@@ -1,0 +1,65 @@
+@use "sass:list";
+@use "../abstracts" as *;
+
+// "You might also like" bölümündeki diğer tur kartları (kartın tamamı link)
+.tour-link {
+    &:link,
+    &:visited {
+        display: block;
+        overflow: hidden;
+        color: inherit;
+        text-decoration: none;
+        background-color: var(--color-surface);
+        border-radius: 3px;
+        box-shadow: 0 1.5rem 4rem var(--shadow-color);
+        transition:
+            transform 0.3s,
+            box-shadow 0.3s,
+            background-color 0.3s;
+    }
+
+    &:hover {
+        transform: translateY(-1rem);
+        box-shadow: 0 2.5rem 5rem var(--shadow-color);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &__img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        transition: transform 0.6s;
+    }
+
+    &:hover &__img {
+        transform: scale(1.05);
+    }
+
+    &__body {
+        padding: 1rem 3rem 3rem;
+    }
+
+    &__name {
+        font-size: 2.4rem;
+        font-weight: 300;
+        text-transform: uppercase;
+        color: var(--color-text-strong);
+    }
+
+    &__meta {
+        font-size: 1.5rem;
+    }
+
+    // Her kartın alt çizgisi kendi turunun renginde
+    @each $n, $theme in $tour-themes {
+        &--#{$n} {
+            border-bottom: 5px solid list.nth($theme, 2);
+        }
+    }
+}

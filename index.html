@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Natours: small-group outdoor tours for adventurous people. Hike, paddle and camp in the world's most beautiful places with expert local guides."
+        />
+        <meta name="color-scheme" content="light dark" />
+
+        <!-- Tema, sayfa çizilmeden önce uygulanır (açılışta beyaz flaş olmaz) -->
+        <script>
+            (function () {
+                var root = document.documentElement;
+                var saved = null;
+                try {
+                    saved = localStorage.getItem("theme");
+                } catch (e) {}
+                var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                root.dataset.theme = saved || (dark ? "dark" : "light");
+                root.classList.add("js");
+            })();
+        </script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="preload" href="img/hero-small.webp" as="image" media="(max-width: 1199px)" />
+        <link rel="preload" href="img/hero.webp" as="image" media="(min-width: 1200px)" />
+
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="icon" type="image/png" href="img/favicon.png" />
+
+        <script src="js/script.js" defer></script>
+
+        <title>Natours | Exciting tours for adventurous people</title>
+    </head>
+    <body>
+        <div class="navigation">
+            <input
+                type="checkbox"
+                class="navigation__checkbox"
+                id="navi-toggle"
+                aria-label="Toggle navigation menu"
+            />
+            <label for="navi-toggle" class="navigation__button">
+                <span class="navigation__icon">&nbsp;</span>
+            </label>
+            <div class="navigation__background">&nbsp;</div>
+            <nav class="navigation__nav" aria-label="Main navigation">
+                <ul class="navigation__list">
+                    <li class="navigation__item">
+                        <a href="#section-about" class="navigation__link"><span>01</span>About Natours</a>
+                    </li>
+                    <li class="navigation__item">
+                        <a href="#section-features" class="navigation__link"><span>02</span>Your benefits</a>
+                    </li>
+                    <li class="navigation__item">
+                        <a href="#section-tours" class="navigation__link"><span>03</span>Popular tours</a>
+                    </li>
+                    <li class="navigation__item">
+                        <a href="#section-stories" class="navigation__link"><span>04</span>Stories</a>
+                    </li>
+                    <li class="navigation__item">
+                        <a href="#section-book" class="navigation__link"><span>05</span>Book now</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg
+                class="theme-toggle__moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+                class="theme-toggle__sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <circle cx="12" cy="12" r="5" />
+                <path
+                    d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                />
+            </svg>
+        </button>
+
+        <header class="header">
+            <div class="header__logo-box">
+                <img
+                    src="img/logo-white.png"
+                    alt="Natours logo"
+                    class="header__logo"
+                    width="195"
+                    height="100"
+                />
+            </div>
+            <div class="header__text-box">
+                <h1 class="heading-primary">
+                    <span class="heading-primary--main">Outdoors</span>
+                    <span class="heading-primary--sub">is where life happens</span>
+                </h1>
+                <a href="#section-tours" class="btn btn--white btn--animated">Discover our tours</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- ABOUT -->
+            <section class="section-about" id="section-about">
+                <div class="u-center-text u-margin-bottom-big" data-reveal>
+                    <h2 class="heading-secondary">Exciting tours for adventurous people</h2>
+                </div>
+                <div class="row grid grid--2-cols">
+                    <div data-reveal>
+                        <h3 class="heading-tertiary u-margin-bottom-small">
+                            You're going to fall in love with nature
+                        </h3>
+                        <p class="paragraph">
+                            Our small-group tours take you away from crowded viewpoints to quiet trails,
+                            hidden lakes and mountain ridges that most travellers never see. Every route is
+                            scouted by our own guides, so you can stop planning and simply enjoy the
+                            landscape.
+                        </p>
+                        <h3 class="heading-tertiary u-margin-bottom-small">
+                            Live adventures like you never have before
+                        </h3>
+                        <p class="paragraph">
+                            Paddle across glacier lakes at sunrise, sleep under a sky full of stars and share
+                            stories around the campfire with people who love the outdoors as much as you do.
+                            We take care of the gear, the food and the logistics.
+                        </p>
+                        <a href="#section-features" class="btn-text">Learn more &rarr;</a>
+                    </div>
+                    <div class="composition" data-reveal style="--reveal-delay: 0.2s">
+                        <img
+                            srcset="img/nat-1.webp 300w, img/nat-1-large.webp 1000w"
+                            sizes="(max-width: 56.25em) 20vw, (max-width: 37.5em) 30vw, 300px"
+                            src="img/nat-1-large.webp"
+                            width="1000"
+                            height="667"
+                            loading="lazy"
+                            alt="River in a forest valley below granite cliffs"
+                            class="composition__photo composition__photo--p1"
+                        />
+                        <img
+                            srcset="img/nat-2.webp 300w, img/nat-2-large.webp 1000w"
+                            sizes="(max-width: 56.25em) 20vw, (max-width: 37.5em) 30vw, 300px"
+                            src="img/nat-2-large.webp"
+                            width="1000"
+                            height="664"
+                            loading="lazy"
+                            alt="Cyclist riding along a road through green hills"
+                            class="composition__photo composition__photo--p2"
+                        />
+                        <img
+                            srcset="img/nat-3.webp 300w, img/nat-3-large.webp 1000w"
+                            sizes="(max-width: 56.25em) 20vw, (max-width: 37.5em) 30vw, 300px"
+                            src="img/nat-3-large.webp"
+                            width="1000"
+                            height="667"
+                            loading="lazy"
+                            alt="Hikers walking on a mountain ridge in golden light"
+                            class="composition__photo composition__photo--p3"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURES -->
+            <section class="section-features" id="section-features">
+                <div class="row grid grid--4-cols">
+                    <div data-reveal>
+                        <div class="feature-box">
+                            <i class="feature-box__icon icon-basic-world" aria-hidden="true"></i>
+                            <h3 class="heading-tertiary u-margin-bottom-small">Explore the world</h3>
+                            <p class="feature-box__text">
+                                More than 40 hand-picked routes on four continents, from wild coastlines to
+                                high alpine passes.
+                            </p>
+                        </div>
+                    </div>
+                    <div data-reveal style="--reveal-delay: 0.1s">
+                        <div class="feature-box">
+                            <i class="feature-box__icon icon-basic-compass" aria-hidden="true"></i>
+                            <h3 class="heading-tertiary u-margin-bottom-small">Meet nature</h3>
+                            <p class="feature-box__text">
+                                Small groups and quiet trails mean you see wildlife and landscapes up close,
+                                without the crowds.
+                            </p>
+                        </div>
+                    </div>
+                    <div data-reveal style="--reveal-delay: 0.2s">
+                        <div class="feature-box">
+                            <i class="feature-box__icon icon-basic-map" aria-hidden="true"></i>
+                            <h3 class="heading-tertiary u-margin-bottom-small">Find your way</h3>
+                            <p class="feature-box__text">
+                                Certified local guides lead the way, teach you outdoor skills and share the
+                                stories behind every place.
+                            </p>
+                        </div>
+                    </div>
+                    <div data-reveal style="--reveal-delay: 0.3s">
+                        <div class="feature-box">
+                            <i class="feature-box__icon icon-basic-heart" aria-hidden="true"></i>
+                            <h3 class="heading-tertiary u-margin-bottom-small">Live a healthier life</h3>
+                            <p class="feature-box__text">
+                                Days of walking, paddling and fresh air leave you rested, fit and full of
+                                energy long after you are home.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOURS -->
+            <section class="section-tours" id="section-tours">
+                <div class="u-center-text u-margin-bottom-big" data-reveal>
+                    <h2 class="heading-secondary">Most popular tours</h2>
+                </div>
+                <div class="row grid grid--3-cols">
+                    <div data-reveal>
+                        <div class="card">
+                            <div class="card__side card__side--front">
+                                <div class="card__picture card__picture--1">&nbsp;</div>
+                                <h4 class="card__heading">
+                                    <span class="card__heading-span card__heading-span--1"
+                                        >The Sea Explorer</span
+                                    >
+                                </h4>
+                                <div class="card__details">
+                                    <ul>
+                                        <li>3 day tour</li>
+                                        <li>Up to 30 people</li>
+                                        <li>2 tour guides</li>
+                                        <li>Sleep in cozy hotels</li>
+                                        <li>Difficulty: easy</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card__side card__side--back card__side--back-1">
+                                <div class="card__cta">
+                                    <div class="card__price-box">
+                                        <p class="card__price-only">Only</p>
+                                        <p class="card__price-value">$300</p>
+                                    </div>
+                                    <a href="#popup" class="btn btn--white" data-open-popup>Book now!</a>
+                                    <a href="tour-sea-explorer.html" class="card__link"
+                                        >Tour details &rarr;</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-reveal style="--reveal-delay: 0.15s">
+                        <div class="card">
+                            <div class="card__side card__side--front">
+                                <div class="card__picture card__picture--2">&nbsp;</div>
+                                <h4 class="card__heading">
+                                    <span class="card__heading-span card__heading-span--2"
+                                        >The Forest Hiker</span
+                                    >
+                                </h4>
+                                <div class="card__details">
+                                    <ul>
+                                        <li>7 day tour</li>
+                                        <li>Up to 40 people</li>
+                                        <li>6 tour guides</li>
+                                        <li>Sleep in provided tents</li>
+                                        <li>Difficulty: medium</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card__side card__side--back card__side--back-2">
+                                <div class="card__cta">
+                                    <div class="card__price-box">
+                                        <p class="card__price-only">Only</p>
+                                        <p class="card__price-value">$600</p>
+                                    </div>
+                                    <a href="#popup" class="btn btn--white" data-open-popup>Book now!</a>
+                                    <a href="tour-forest-hiker.html" class="card__link"
+                                        >Tour details &rarr;</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-reveal style="--reveal-delay: 0.3s">
+                        <div class="card">
+                            <div class="card__side card__side--front">
+                                <div class="card__picture card__picture--3">&nbsp;</div>
+                                <h4 class="card__heading">
+                                    <span class="card__heading-span card__heading-span--3"
+                                        >The Snow Adventurer</span
+                                    >
+                                </h4>
+                                <div class="card__details">
+                                    <ul>
+                                        <li>5 day tour</li>
+                                        <li>Up to 15 people</li>
+                                        <li>3 tour guides</li>
+                                        <li>Sleep in provided tents</li>
+                                        <li>Difficulty: hard</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card__side card__side--back card__side--back-3">
+                                <div class="card__cta">
+                                    <div class="card__price-box">
+                                        <p class="card__price-only">Only</p>
+                                        <p class="card__price-value">$900</p>
+                                    </div>
+                                    <a href="#popup" class="btn btn--white" data-open-popup>Book now!</a>
+                                    <a href="tour-snow-adventurer.html" class="card__link"
+                                        >Tour details &rarr;</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="u-center-text u-margin-top-big">
+                    <a href="#section-book" class="btn btn--green">Discover all tours</a>
+                </div>
+            </section>
+
+            <!-- STORIES -->
+            <section class="section-stories" id="section-stories">
+                <div class="bg-video" aria-hidden="true">
+                    <!-- Video, bölüme yaklaşınca JS tarafından yüklenir (data-src) -->
+                    <video
+                        class="bg-video__content"
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                        poster="img/video-poster.webp"
+                    >
+                        <source data-src="img/video.webm" type="video/webm" />
+                        <source data-src="img/video.mp4" type="video/mp4" />
+                    </video>
+                </div>
+
+                <div class="u-center-text u-margin-bottom-big" data-reveal>
+                    <h2 class="heading-secondary">We make people genuinely happy</h2>
+                </div>
+
+                <div class="row" data-reveal>
+                    <div class="story">
+                        <figure class="story__shape">
+                            <img
+                                src="img/nat-8.webp"
+                                alt="Mary Smith paddling a canoe on a mountain lake"
+                                class="story__img"
+                                width="800"
+                                height="533"
+                                loading="lazy"
+                            />
+                            <figcaption class="story__caption">Mary Smith</figcaption>
+                        </figure>
+                        <div class="story__text">
+                            <h3 class="heading-tertiary u-margin-bottom-small">I am so happy</h3>
+                            <p>
+                                The Sea Explorer was the first trip I ever booked on my own, and I was
+                                nervous. By the second evening our group felt like old friends. Our guide knew
+                                every cove on the coast and found us a beach we had completely to ourselves.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" data-reveal>
+                    <div class="story">
+                        <figure class="story__shape">
+                            <img
+                                src="img/nat-9.webp"
+                                alt="Jack Smith looking at a mountain above the clouds"
+                                class="story__img"
+                                width="800"
+                                height="550"
+                                loading="lazy"
+                            />
+                            <figcaption class="story__caption">Jack Smith</figcaption>
+                        </figure>
+                        <div class="story__text">
+                            <h3 class="heading-tertiary u-margin-bottom-small">I am so happy too</h3>
+                            <p>
+                                I joined the Forest Hiker to clear my head after a busy year. Seven days
+                                without a screen, long walks through ancient forest and nights in a tent
+                                completely changed the way I think about holidays.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="u-center-text u-margin-top-big">
+                    <a href="#section-book" class="btn-text">Plan your own story &rarr;</a>
+                </div>
+            </section>
+
+            <!-- BOOKING -->
+            <section class="section-book" id="section-book">
+                <div class="row">
+                    <div class="book" data-reveal>
+                        <div class="book__form">
+                            <div class="u-margin-bottom-medium">
+                                <h2 class="heading-secondary">Book now!</h2>
+                            </div>
+
+                            <p class="form__success" role="status" hidden></p>
+
+                            <form action="#" class="form" novalidate>
+                                <div class="form__group">
+                                    <input
+                                        type="text"
+                                        class="form__input"
+                                        placeholder="Full name"
+                                        id="name"
+                                        name="name"
+                                        autocomplete="name"
+                                        minlength="3"
+                                        required
+                                        aria-describedby="name-error"
+                                    />
+                                    <label for="name" class="form__label">Full name</label>
+                                    <p class="form__error" id="name-error" aria-live="polite"></p>
+                                </div>
+
+                                <div class="form__group">
+                                    <input
+                                        type="email"
+                                        class="form__input"
+                                        placeholder="Email address"
+                                        id="email"
+                                        name="email"
+                                        autocomplete="email"
+                                        required
+                                        aria-describedby="email-error"
+                                    />
+                                    <label for="email" class="form__label">Email address</label>
+                                    <p class="form__error" id="email-error" aria-live="polite"></p>
+                                </div>
+
+                                <fieldset class="form__group form__fieldset" aria-describedby="size-error">
+                                    <legend class="form__legend">Tour group size</legend>
+                                    <div class="form__radio-group">
+                                        <input
+                                            type="radio"
+                                            class="form__radio-input"
+                                            id="small"
+                                            name="size"
+                                            value="small"
+                                            required
+                                        />
+                                        <label for="small" class="form__radio-label">
+                                            <span class="form__radio-button"></span>
+                                            Small tour group
+                                        </label>
+                                    </div>
+                                    <div class="form__radio-group">
+                                        <input
+                                            type="radio"
+                                            class="form__radio-input"
+                                            id="large"
+                                            name="size"
+                                            value="large"
+                                        />
+                                        <label for="large" class="form__radio-label">
+                                            <span class="form__radio-button"></span>
+                                            Large tour group
+                                        </label>
+                                    </div>
+                                    <p class="form__error" id="size-error" aria-live="polite"></p>
+                                </fieldset>
+
+                                <div class="form__group">
+                                    <button type="submit" class="btn btn--green">Next step &rarr;</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer__logo-box">
+                <picture>
+                    <source
+                        srcset="img/logo-green-small-1x.png 1x, img/logo-green-small-2x.png 2x"
+                        media="(max-width: 37.5em)"
+                    />
+                    <img
+                        srcset="img/logo-green-1x.png 1x, img/logo-green-2x.png 2x"
+                        src="img/logo-green-2x.png"
+                        width="150"
+                        height="119"
+                        loading="lazy"
+                        alt="Natours logo"
+                        class="footer__logo"
+                    />
+                </picture>
+            </div>
+            <div class="row grid grid--2-cols">
+                <nav class="footer__navigation" aria-label="Footer navigation">
+                    <ul class="footer__list">
+                        <li class="footer__item">
+                            <a href="#section-about" class="footer__link">Company</a>
+                        </li>
+                        <li class="footer__item">
+                            <a href="#section-book" class="footer__link">Contact us</a>
+                        </li>
+                        <li class="footer__item">
+                            <a href="#section-about" class="footer__link">Careers</a>
+                        </li>
+                        <li class="footer__item">
+                            <a href="#popup" class="footer__link" data-open-popup>Privacy policy</a>
+                        </li>
+                        <li class="footer__item">
+                            <a href="#popup" class="footer__link" data-open-popup>Terms</a>
+                        </li>
+                    </ul>
+                </nav>
+                <p class="footer__copyright">
+                    Built by <a href="#" class="footer__link">Jonas Schmedtmann</a> for his online course
+                    <a href="#" class="footer__link">Advanced CSS and Sass</a>. Copyright &copy; by Jonas
+                    Schmedtmann. You are allowed to use this webpage for personal use, but not to claim it as
+                    your own design. A credit to the original author is highly appreciated.
+                </p>
+            </div>
+        </footer>
+
+        <!-- BOOKING TERMS (native <dialog>: Esc ile kapanır, odak içeride kalır) -->
+        <dialog class="popup" id="popup" aria-labelledby="popup-title">
+            <div class="popup__content">
+                <div class="popup__left">
+                    <img
+                        src="img/nat-8.webp"
+                        alt=""
+                        class="popup__img"
+                        width="800"
+                        height="533"
+                        loading="lazy"
+                    />
+                    <img
+                        src="img/nat-9.webp"
+                        alt=""
+                        class="popup__img"
+                        width="800"
+                        height="550"
+                        loading="lazy"
+                    />
+                </div>
+                <div class="popup__right">
+                    <form method="dialog">
+                        <button class="popup__close" aria-label="Close">&times;</button>
+                    </form>
+                    <h2 class="heading-secondary u-margin-bottom-small" id="popup-title">
+                        Start booking now
+                    </h2>
+                    <h3 class="heading-tertiary u-margin-bottom-small">
+                        Important &ndash; Please read these terms before booking
+                    </h3>
+                    <div class="popup__text">
+                        <p>
+                            <strong>Deposit.</strong> A deposit of 20% of the tour price secures your place.
+                            The remaining amount is due 30 days before departure.
+                        </p>
+                        <p>
+                            <strong>Cancellations.</strong> Cancel up to 30 days before departure for a full
+                            refund. Between 30 and 7 days we refund 50%; after that the deposit is not
+                            refundable.
+                        </p>
+                        <p>
+                            <strong>Fitness.</strong> Each tour has a difficulty level. Easy tours suit anyone
+                            who can walk for 3 to 4 hours; hard tours require good fitness and experience in
+                            changing weather.
+                        </p>
+                        <p>
+                            <strong>Equipment.</strong> Tents, sleeping mats, cooking gear and safety
+                            equipment are provided. You will receive a packing list for personal items after
+                            booking.
+                        </p>
+                        <p>
+                            <strong>Insurance.</strong> Travel insurance that covers outdoor activities is
+                            required for all participants.
+                        </p>
+                        <p>
+                            <strong>Weather.</strong> Your guide may change the route for safety reasons. In
+                            that case we always offer an alternative of the same quality.
+                        </p>
+                    </div>
+                    <a href="#section-book" class="btn btn--green" data-close-popup>Book now</a>
+                </div>
+            </div>
+        </dialog>
+    </body>
+</html>

@@ -1,0 +1,34 @@
+@use "../abstracts" as *;
+
+// Tur sayfasındaki "Quick facts" kutuları
+.facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+
+    @include respond(phone) {
+        grid-template-columns: 1fr;
+    }
+
+    &__item {
+        padding: 1.8rem 2rem;
+        background-color: var(--color-surface);
+        border-left: 4px solid var(--tour-dark, #{$color-primary});
+        border-radius: 3px;
+        box-shadow: 0 1rem 3rem var(--shadow-color);
+        transition: background-color 0.3s;
+    }
+
+    &__label {
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1rem;
+        color: var(--color-text-muted);
+    }
+
+    &__value {
+        font-size: 1.8rem;
+        color: var(--color-text-strong);
+    }
+}

@@ -1,0 +1,102 @@
+@use "../abstracts" as *;
+
+.section-about {
+    padding: 25rem 0;
+    margin-top: -20vh;
+    background-color: var(--color-bg-alt);
+    transition: background-color 0.3s;
+
+    @include respond(tab-port) {
+        padding: 20rem 0;
+    }
+}
+
+.section-features {
+    padding: 20rem 0;
+    margin-top: -7rem;
+    background-image:
+        linear-gradient(to right bottom, rgba($color-primary-light, 0.8), rgba($color-primary-dark, 0.8)),
+        url("../img/nat-4.webp");
+    background-size: cover;
+    transform: skewY(-7deg);
+
+    & > * {
+        transform: skewY(7deg);
+    }
+
+    @include respond(tab-port) {
+        padding: 10rem 0;
+    }
+}
+
+.section-tours {
+    padding: 25rem 0 15rem;
+    margin-top: -10rem;
+    background-color: var(--color-bg-alt);
+    transition: background-color 0.3s;
+
+    @include respond(tab-port) {
+        padding: 20rem 0 10rem;
+    }
+}
+
+.section-stories {
+    position: relative;
+    padding: 15rem 0;
+
+    @include respond(tab-port) {
+        padding: 10rem 0;
+    }
+}
+
+.section-book {
+    padding: 15rem 0;
+    background-image: linear-gradient(to right bottom, $color-primary-light, $color-primary-dark);
+
+    @include respond(tab-port) {
+        padding: 10rem 0;
+    }
+}
+
+// Formun arkasındaki eğik beyaz/koyu panel; oranı breakpoint'e göre değişir
+.book {
+    --book-split: 50%;
+
+    min-height: 50rem;
+    background-image:
+        linear-gradient(
+            105deg,
+            var(--color-surface-strong) 0%,
+            var(--color-surface-strong) var(--book-split),
+            transparent var(--book-split)
+        ),
+        url("../img/nat-10.webp");
+    background-size: cover;
+    border-radius: 3px;
+    box-shadow: 0 1.5rem 4rem rgba($color-black, 0.2);
+
+    @include respond(tab-land) {
+        --book-split: 65%;
+    }
+
+    @include respond(tab-port) {
+        --book-split: 100%;
+    }
+
+    &__form {
+        width: 50%;
+        padding: 6rem;
+
+        @include respond(tab-land) {
+            width: 65%;
+        }
+
+        @include respond(tab-port) {
+            width: 100%;
+        }
+
+        @include respond(phone) {
+            padding: 4rem 3rem;
+        }
+    }
+}

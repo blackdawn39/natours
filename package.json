@@ -1,0 +1,32 @@
+{
+  "name": "natours",
+  "version": "1.0.0",
+  "description": "Natours: single-page landing site built with HTML, Sass and vanilla JS",
+  "scripts": {
+    "watch:css": "sass main.scss css/style.css --no-source-map --watch",
+    "compile:css": "sass main.scss css/style.css --no-source-map --style=compressed",
+    "prefix:css": "postcss css/style.css --use autoprefixer --no-map --replace",
+    "build:css": "npm run compile:css && npm run prefix:css",
+    "lint:css": "stylelint \"scss/**/*.scss\" main.scss",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "npm run lint:css && npm run build:css && npm run build:tours",
+    "build:tours": "node tools/build-tours.mjs && prettier --write \"tour-*.html\" --log-level warn"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "ffmpeg-static": "^5.3.0",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "prettier": "^3.10.2",
+    "sass": "^1.109.0",
+    "sharp": "^0.35.6",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard-scss": "^17.0.0"
+  },
+  "browserslist": [
+    "defaults"
+  ]
+}
