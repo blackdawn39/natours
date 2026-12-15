@@ -216,9 +216,9 @@ if (form) {
             return;
         }
 
-        // Gerçek bir sunucu yok; burada istek gönderilecekti
+        // Demo site: form verileri hiçbir yere gönderilmez veya kaydedilmez
         const name = form.elements.namedItem("name").value.trim().split(" ")[0];
-        successMessage.textContent = `Thank you, ${name}! We have received your request and will email you within 24 hours.`;
+        successMessage.textContent = `Thank you, ${name}! This is a demo site, so no booking was made and your details were not sent or saved.`;
         successMessage.hidden = false;
         form.hidden = true;
         form.reset();
