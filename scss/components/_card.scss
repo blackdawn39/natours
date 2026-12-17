@@ -35,7 +35,7 @@
         transform: rotateY(0);
     }
 
-    // Klavye: arka yüzdeki bağlantılardan biri odaklanınca kart döner
+    // Keyboard: the card flips when a link on its back side gets focus
     &:has(:focus-visible) &__side--front {
         transform: rotateY(-180deg);
     }
@@ -44,7 +44,7 @@
         transform: rotateY(0);
     }
 
-    // Üç renk teması tek döngüden üretilir (önceden 9 ayrı blok vardı)
+    // One loop generates the three color themes
     @each $n, $colors in $tour-themes {
         $light: list.nth($colors, 1);
         $dark: list.nth($colors, 2);
@@ -170,7 +170,7 @@
         }
     }
 
-    // Küçük laptop: başlık ve kartlar birlikte ekrana sığsın diye kart kısalır
+    // Small laptop: shorter cards so the heading and cards fit on screen together
     @include respond(short-desktop) {
         &,
         &__side {
@@ -198,7 +198,7 @@
         }
     }
 
-    // Dokunmatik ekranlar ve tabletler: kart dönmez, iki yüz alt alta gösterilir
+    // Touch screens and tablets: no flip, both sides are stacked
     @media only screen and (width <= 56.25em), only screen and (hover: none) {
         height: auto;
         border-radius: 3px;

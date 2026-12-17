@@ -1,6 +1,6 @@
 @use "../abstracts" as *;
 
-// <dialog> elementi: Esc ile kapanma, odak yönetimi ve arka plan (::backdrop) tarayıcıdan gelir
+// <dialog> element: the browser handles Esc, focus management and the ::backdrop
 .popup {
     width: min(90%, 110rem);
     max-height: 90vh;

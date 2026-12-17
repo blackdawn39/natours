@@ -33,7 +33,7 @@
 }
 
 // SCROLL REVEAL
-// Sadece JS çalışıyorsa (<html class="js">) gizlenir; JS yoksa içerik her zaman görünür.
+// Hidden only when JS runs (<html class="js">); without JS the content is always visible.
 .js [data-reveal] {
     opacity: 0;
     transform: translateY(4rem);

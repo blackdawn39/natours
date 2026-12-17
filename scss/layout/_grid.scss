@@ -1,6 +1,6 @@
 @use "../abstracts" as *;
 
-// İçerik kabı: maksimum genişlik + yatay ortalama
+// Content container: max width + horizontal centering
 .row {
     max-width: $grid-width;
     margin-inline: auto;
@@ -19,8 +19,8 @@
     }
 }
 
-// CSS Grid: kolon sayısı tek bir değişkenle belirlenir.
-// Float, clearfix ve calc() ile genişlik hesabı gerekmez.
+// CSS Grid: a single variable sets the number of columns.
+// No floats, clearfix or calc() widths needed.
 .grid {
     --grid-cols: 1;
 
@@ -48,7 +48,7 @@
         align-items: center;
     }
 
-    // Tablet ve telefonda her grid tek kolon
+    // Every grid is a single column on tablets and phones
     @include respond(tab-port) {
         &[class*="--"] {
             --grid-cols: 1;

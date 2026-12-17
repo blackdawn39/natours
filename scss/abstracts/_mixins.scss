@@ -7,7 +7,7 @@
     transform: translate(-50%, -50%);
 }
 
-// Ekranda görünmez ama klavye ve ekran okuyucu tarafından kullanılabilir
+// Invisible on screen but available to keyboards and screen readers
 @mixin visually-hidden {
     position: absolute;
     width: 1px;
@@ -23,12 +23,12 @@
 }
 
 /*
-Breakpoint seçenekleri:
+Breakpoint options:
 - phone        0 - 600px
 - tab-port     600 - 900px
 - tab-land     900 - 1200px
 - big-desktop  1800px +
-- short-desktop  900px'ten geniş ama 760px'ten kısa ekran (küçük laptop)
+- short-desktop  wider than 900px but shorter than 760px (small laptop)
 */
 @mixin respond($breakpoint) {
     @if $breakpoint == phone {
@@ -56,9 +56,9 @@ Breakpoint seçenekleri:
     }
 }
 
-// Bölüm üst boşluğu + link ile gelindiğinde durulacak yer.
-// Sayfa, boşluğun başında değil içeriğin hemen üstünde durur.
-// Mobilde pay daha büyük: başlık sabit menü düğmelerinin altında kalmasın.
+// Section top padding + where the page stops when reached through a link.
+// The page stops just above the content, not at the start of the padding.
+// Larger offset on mobile so the fixed menu buttons do not cover the heading.
 @mixin section-padding-top($desktop, $tab-port) {
     padding-top: $desktop;
     scroll-margin-top: $anchor-offset - $desktop;

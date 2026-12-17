@@ -1,14 +1,14 @@
 "use strict";
 
-// Bu dosya hem ana sayfada hem tur detay sayfalarında çalışır.
-// Her bölüm, ilgili eleman sayfada yoksa sessizce atlanır.
+// This file runs on both the home page and the tour detail pages.
+// Each section is skipped silently if its element is not on the page.
 
 const root = document.documentElement;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ------------------------------------------------------------------
    1. NAVIGATION
-   Menüden bir linke tıklanınca veya Esc'e basılınca menü kapanır.
+   The menu closes when a link is clicked or Esc is pressed.
 ------------------------------------------------------------------- */
 const navToggle = document.getElementById("navi-toggle");
 
@@ -29,8 +29,8 @@ if (navToggle) {
 
 /* ------------------------------------------------------------------
    2. POPUP (<dialog>)
-   Esc ile kapanma ve odak yönetimi tarayıcıdan gelir.
-   Ek olarak: arka plana tıklayınca kapanır.
+   The browser handles closing with Esc and focus management.
+   Added here: clicking the backdrop closes it.
 ------------------------------------------------------------------- */
 const popup = document.getElementById("popup");
 
@@ -42,7 +42,7 @@ if (popup) {
         });
     });
 
-    // Dialog'un kendisine (içeriğe değil) tıklandıysa arka plana tıklanmıştır
+    // A click on the dialog itself (not its content) is a click on the backdrop
     popup.addEventListener("click", (e) => {
         if (e.target === popup) popup.close();
     });
@@ -53,9 +53,9 @@ if (popup) {
 }
 
 /* ------------------------------------------------------------------
-   3. THEME (açık / koyu)
-   İlk değer <head> içindeki küçük script ile atanır (flaş olmaması için).
-   Kullanıcı seçim yapmadıysa sistem temasını takip eder.
+   3. THEME (light / dark)
+   The small script in <head> sets the initial value (to avoid a flash).
+   Follows the system theme until the user makes a choice.
 ------------------------------------------------------------------- */
 const themeToggle = document.querySelector(".theme-toggle");
 
@@ -72,7 +72,7 @@ function setTheme(theme, remember) {
         try {
             localStorage.setItem("theme", theme);
         } catch {
-            /* gizli sekmede localStorage kapalı olabilir */
+            /* localStorage may be unavailable in private windows */
         }
     }
     updateThemeButton();
@@ -87,7 +87,7 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e)
     try {
         saved = localStorage.getItem("theme");
     } catch {
-        /* yok say */
+        /* ignore */
     }
     if (!saved) setTheme(e.matches ? "dark" : "light", false);
 });
@@ -96,7 +96,7 @@ updateThemeButton();
 
 /* ------------------------------------------------------------------
    4. SCROLL REVEAL
-   [data-reveal] elemanları ekrana girerken kayarak belirir.
+   [data-reveal] elements slide in as they enter the viewport.
 ------------------------------------------------------------------- */
 const revealElements = document.querySelectorAll("[data-reveal]");
 
@@ -118,7 +118,7 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
 
 /* ------------------------------------------------------------------
    5. LAZY VIDEO
-   Arka plan videosu (~2 MB) sadece Stories bölümüne yaklaşınca indirilir.
+   The background video (~2 MB) is downloaded only near the Stories section.
 ------------------------------------------------------------------- */
 const video = document.querySelector(".bg-video__content");
 
@@ -149,8 +149,8 @@ if (video) {
 
 /* ------------------------------------------------------------------
    6. FORM VALIDATION
-   Tarayıcının varsayılan baloncukları yerine alanın altında açıklayıcı
-   mesajlar gösterilir. Gönderim başarılıysa teşekkür mesajı çıkar.
+   Shows clear messages below each field instead of the browser's default
+   bubbles. A thank-you message appears after a successful submit.
 ------------------------------------------------------------------- */
 const form = document.querySelector(".form");
 const successMessage = document.querySelector(".form__success");
@@ -183,7 +183,7 @@ function validateField(field) {
     const errorElement = document.getElementById(`${field.name}-error`);
     errorElement.textContent = message;
 
-    // Radio grubunda hata durumu tüm seçeneklere uygulanır
+    // In a radio group the error state applies to every option
     const group = field.type === "radio" ? form.querySelectorAll(`[name="${field.name}"]`) : [field];
     group.forEach((input) => input.setAttribute("aria-invalid", String(Boolean(message))));
 
@@ -197,7 +197,7 @@ if (form) {
         form.querySelector('[name="size"]'),
     ];
 
-    // Hata gösterildikten sonra kullanıcı yazdıkça mesaj güncellenir
+    // Once an error is shown, update it as the user types
     form.addEventListener("input", (e) => {
         if (e.target.getAttribute("aria-invalid") === "true") validateField(e.target);
     });
@@ -216,7 +216,7 @@ if (form) {
             return;
         }
 
-        // Demo site: form verileri hiçbir yere gönderilmez veya kaydedilmez
+        // Demo site: form data is never sent or saved
         const name = form.elements.namedItem("name").value.trim().split(" ")[0];
         successMessage.textContent = `Thank you, ${name}! This is a demo site, so no booking was made and your details were not sent or saved.`;
         successMessage.hidden = false;

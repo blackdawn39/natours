@@ -1,6 +1,6 @@
 @use "../abstracts" as *;
 
-// Gün gün program: solda renkli gün dairesi, aralarında dikey çizgi
+// Day-by-day plan: colored day circles on the left, joined by a vertical line
 .itinerary {
     max-width: 80rem;
     margin: 0 auto;
@@ -15,7 +15,7 @@
             padding-bottom: 5rem;
         }
 
-        // Daireleri birleştiren çizgi
+        // Line joining the circles
         &:not(:last-child)::before {
             content: "";
             position: absolute;

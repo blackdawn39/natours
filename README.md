@@ -1,85 +1,97 @@
 # Natours
 
-**Canlı demo: <https://blackdawn39.github.io/natours/>**
+**Live demo: <https://blackdawn39.github.io/natours/>**
 
 Small-group outdoor tours website, built with HTML, Sass and vanilla JavaScript.
 
 Original design by [Jonas Schmedtmann](https://github.com/jonasschmedtmann) ([Advanced CSS and Sass](https://github.com/jonasschmedtmann/advanced-css-course) course).
 Rebuilt and extended by [Fırat Ayer](https://github.com/blackdawn39).
 
-## Kurs versiyonundan farklar
+## Differences from the course version
 
-Ana sayfanın tasarımı kursa aittir. Aşağıdakiler kursun [final sürümünde](https://github.com/jonasschmedtmann/advanced-css-course/tree/master/Natours/final-after-S06) yoktur, bu projede eklendi:
+The home page design comes from the course. The following are not in the course's [final version](https://github.com/jonasschmedtmann/advanced-css-course/tree/master/Natours/final-after-S06) and were added in this project:
 
-- **Koyu tema**: sistem temasını takip eder, seçim `localStorage`'da saklanır
-- **Tur detay sayfaları**: üç sayfa, her biri kendi renk temasıyla, tek bir JSON dosyasından üretilir (`tools/build-tours.mjs`)
-- **Erişilebilirlik**: düzeltilmiş renk kontrastı ve başlık sırası, odak göstergeleri, klavye odağında dönen kartlar, native `<dialog>`, `prefers-reduced-motion` desteği
-- **Performans**: WebP görseller, lazy loading, yeniden sıkıştırılmış ve sadece yaklaşınca yüklenen video
-- **Form doğrulama**: tarayıcı baloncukları yerine alanın altında açıklayıcı hata mesajları (demo: hiçbir veri gönderilmez)
-- **Scroll reveal** animasyonları (JS kapalıysa içerik yine görünür)
-- **Modern CSS**: float yerine CSS Grid, `clamp()` ile akışkan tipografi, `@import` yerine Sass `@use` / `@forward`
-- **Araçlar**: Stylelint, Prettier ve her push'ta çalışan CI
+- **Dark theme**: follows the system theme and remembers the visitor's choice in `localStorage`
+- **Tour detail pages**: three pages, each with its own color theme, generated from a single JSON file (`tools/build-tours.mjs`)
+- **Accessibility**: improved text contrast and heading order, focus indicators, cards that flip on keyboard focus, native `<dialog>`, `prefers-reduced-motion` support
+- **Performance**: WebP images, lazy loading, a recompressed video that loads only when the visitor gets close to it
+- **Form validation**: clear messages below each field instead of browser bubbles (demo: no data is sent)
+- **Scroll reveal** animations (content stays visible without JavaScript)
+- **Modern CSS**: CSS Grid instead of floats, fluid typography with `clamp()`, Sass `@use` / `@forward` instead of `@import`
+- **Tooling**: Stylelint, Prettier and CI on every push
 
-## Lighthouse karşılaştırması
+## Lighthouse results
 
-| Ana sayfa                     | Kurs, mobil | Bu proje, mobil | Kurs, masaüstü | Bu proje, masaüstü |
-| ----------------------------- | ----------: | --------------: | -------------: | -----------------: |
-| Performans                    |          77 |          **98** |             97 |             **99** |
-| Erişilebilirlik               |          85 |         **100** |             91 |            **100** |
-| Best Practices                |         100 |             100 |            100 |                100 |
-| SEO                           |          91 |         **100** |             91 |            **100** |
-| Largest Contentful Paint      |       6,5 s |       **2,3 s** |          1,2 s |          **0,8 s** |
-| İlk yüklemede aktarılan boyut |     14,1 MB |     **0,72 MB** |        14,1 MB |        **0,84 MB** |
+Home page, compared with the course version:
 
-Ölçüm: 17 Aralık 2026, Lighthouse 13.9.0, Chrome 159. İki sürüm de aynı bilgisayarda, aynı yerel sunucudan (gzip açık), varsayılan mobil ve masaüstü ayarlarıyla 5'er kez ölçüldü; değerler medyandır. Kurs sürümü `final-after-S06` klasörüdür (commit `cf60eed`).
+| Home page                | Course, mobile | This project, mobile | Course, desktop | This project, desktop |
+| ------------------------ | -------------: | -------------------: | --------------: | --------------------: |
+| Performance              |             77 |               **98** |              97 |                **99** |
+| Accessibility            |             85 |              **100** |              91 |               **100** |
+| Best Practices           |            100 |                  100 |             100 |                   100 |
+| SEO                      |             91 |              **100** |              91 |               **100** |
+| Largest Contentful Paint |          6.5 s |            **2.3 s** |           1.2 s |             **0.8 s** |
+| Initial transfer size    |        14.1 MB |          **0.72 MB** |         14.1 MB |           **0.84 MB** |
 
-Bu projede video (yaklaşık 2 MB) ilk yüklemede değil, sayfa kaydırılınca indirildiği için boyuta dahil değildir. Lighthouse erişilebilirliğin yalnızca otomatik test edilebilen kısmını ölçer.
+Tour pages (not part of the course), mobile / desktop:
 
-## Klasör yapısı
+| Tour page           | Performance | Accessibility | Best Practices |       SEO | Largest Contentful Paint | Initial transfer size |
+| ------------------- | ----------: | ------------: | -------------: | --------: | -----------------------: | --------------------: |
+| The Sea Explorer    |    99 / 100 |     100 / 100 |      100 / 100 | 100 / 100 |            2.1 s / 0.5 s |               0.31 MB |
+| The Forest Hiker    |    98 / 100 |     100 / 100 |      100 / 100 | 100 / 100 |            2.3 s / 0.5 s |               0.44 MB |
+| The Snow Adventurer |    99 / 100 |     100 / 100 |      100 / 100 | 100 / 100 |            2.0 s / 0.5 s |               0.35 MB |
+
+How it was measured: 17–18 December 2026, Lighthouse 13.9.0, Chrome 159, default mobile and desktop settings, all on the same computer and local server (gzip on). Values are the median of 5 runs. The course version is the `final-after-S06` folder at commit `cf60eed`.
+
+- Lighthouse skips content that is still hidden by the scroll animations. This project's accessibility scores therefore come from a separate single run with all content made visible, in both the light and dark themes.
+- The video (about 2 MB) downloads on scroll, so it is not part of this project's initial transfer size.
+- Lighthouse covers only the part of accessibility that can be tested automatically.
+
+## Folder structure
 
 ```
-index.html           Ana sayfa
-tour-*.html          Tur detay sayfaları (ÜRETİLİR, elle düzenleme)
-data/tours.json      Tur içerikleri: program, fiyat, galeri...
-tools/build-tours.mjs  tours.json'dan tour-*.html üreten betik
-main.scss            Sass giriş dosyası (@use)
-css/style.css        Derlenmiş CSS: elle düzenleme, scss/ içinden değiştir
-css/fonts/           İkon fontu (Linea Basic, woff)
-js/script.js         Menü, popup, tema, scroll reveal, lazy video, form doğrulama
+index.html             Home page
+tour-*.html            Tour detail pages (GENERATED, do not edit by hand)
+data/tours.json        Tour content: itinerary, price, gallery...
+tools/build-tours.mjs  Script that generates tour-*.html from tours.json
+main.scss              Sass entry file (@use)
+css/style.css          Compiled CSS: do not edit by hand, change scss/ instead
+css/fonts/             Icon font (Linea Basic, woff)
+js/script.js           Menu, popup, theme, scroll reveal, lazy video, form validation
 scss/
-  abstracts/         Değişkenler ve mixin'ler (_index.scss ile @forward edilir)
-  base/              Tema değişkenleri (_root), reset, tipografi, animasyonlar, ikonlar
-  components/        Buton, kart, form, popup, story, tema düğmesi...
-  layout/            Header, grid, footer, navigation
-  pages/             Ana sayfa bölümleri
-img/                 WebP görseller, video (mp4 + webm) ve poster
+  abstracts/           Variables and mixins (forwarded by _index.scss)
+  base/                Theme variables (_root), reset, typography, animations, icons
+  components/          Button, card, form, popup, story, theme button...
+  layout/              Header, grid, footer, navigation
+  pages/               Home page sections and tour page
+img/                   WebP images, video (mp4 + webm) and poster
 ```
 
-## Komutlar
+## Commands
 
 ```bash
 npm install
-npm run watch:css    # geliştirme: değişiklikleri izleyip derler
-npm run build        # stylelint + sıkıştırılmış CSS + autoprefixer + tur sayfaları
-npm run build:tours  # sadece tur sayfalarını yeniden üret
-npm run lint:css     # sadece stylelint
-npm run format       # prettier ile tüm dosyaları biçimlendir
-npm run format:check # biçimi kontrol et (CI'da da çalışır)
+npm run watch:css    # development: watch and compile on change
+npm run build        # stylelint + compressed CSS + autoprefixer + tour pages
+npm run build:tours  # regenerate the tour pages only
+npm run lint:css     # stylelint only
+npm run format       # format all files with Prettier
+npm run format:check # check formatting (also runs in CI)
 ```
 
-Tema renkleri `scss/base/_root.scss` içindedir. Yeni bir renk eklemek için hem
-`light-theme` hem `dark-theme` mixin'ine ekleyin.
+Theme colors are in `scss/base/_root.scss`. To add a new color, add it to both the
+`light-theme` and `dark-theme` mixins.
 
-## Yeni tur eklemek
+## Adding a tour
 
-1. `data/tours.json` dosyasına yeni bir kayıt ekleyin (`id` 4, 5...).
-2. Renk ve kapak görselini `scss/abstracts/_variables.scss` içindeki `$tour-themes` haritasına ekleyin.
-3. `npm run build` çalıştırın.
+1. Add a new entry to `data/tours.json` (`id` 4, 5...).
+2. Add its colors and cover image to the `$tour-themes` map in `scss/abstracts/_variables.scss`.
+3. Run `npm run build`.
 
-## Lisans
+## License
 
-[ISC lisansı](LICENSE) yalnızca Fırat Ayer'in yazdığı kodu kapsar. Şunlar kapsam dışıdır ve hakları sahiplerine aittir:
+The [ISC license](LICENSE) covers only the code written by Fırat Ayer. The following are excluded and belong to their owners:
 
-- **Tasarım ve kursu takip eden HTML / Sass**: Jonas Schmedtmann
-- **Görseller, logo ve video** (`img/`): kurs materyali
-- **İkon fontu**: [Linea](https://linea.io), Dario Ferrando
+- **Design, and the HTML / Sass that follow the course**: Jonas Schmedtmann
+- **Images, logo and video** (`img/`): course material
+- **Icon font**: [Linea](https://linea.io) by Dario Ferrando

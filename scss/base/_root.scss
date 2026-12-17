@@ -1,8 +1,8 @@
 @use "../abstracts" as *;
 
-// TEMA DEĞİŞKENLERİ
-// Marka renkleri (yeşil/turuncu/mavi gradyanlar) iki temada da aynı kalır ve Sass
-// değişkeni olarak durur. Temaya göre değişen yüzey/metin renkleri CSS değişkenidir.
+// THEME VARIABLES
+// Brand colors (green/orange/blue gradients) are the same in both themes and stay
+// Sass variables. Surface and text colors that change per theme are CSS variables.
 
 @mixin light-theme {
     color-scheme: light;
@@ -56,7 +56,7 @@
     @include dark-theme;
 }
 
-// JavaScript kapalıysa sistem temasını takip et
+// Follow the system theme when JavaScript is off
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
         @include dark-theme;

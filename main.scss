@@ -1,5 +1,5 @@
-// Giriş dosyası. Derleme çıktısı: css/style.css (npm run build)
-// Not: abstracts (değişkenler, mixin'ler) burada yüklenmez; her partial kendisi @use eder.
+// Entry file. Compiled to: css/style.css (npm run build)
+// Note: abstracts (variables, mixins) are not loaded here; each partial loads them with @use.
 
 // BASE
 @use "scss/base/root";

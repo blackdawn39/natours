@@ -9,7 +9,7 @@
 }
 
 html {
-    // 1rem = 10px. Tüm ölçüler rem olduğu için site breakpoint'lerde orantılı küçülür.
+    // 1rem = 10px. All sizes use rem, so the whole site scales at each breakpoint.
     font-size: 62.5%;
     scroll-behavior: smooth;
 

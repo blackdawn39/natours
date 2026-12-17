@@ -22,7 +22,7 @@
         transform: skewX(0);
     }
 
-    // float + shape-outside: metin dairenin etrafından akar (Grid bunu yapamaz)
+    // float + shape-outside: text flows around the circle (Grid cannot do this)
     &__shape {
         position: relative;
         float: left;
@@ -37,7 +37,7 @@
         }
     }
 
-    // Resim daireyi her zaman tamamen doldurur ve ortalanır
+    // The image always fills the circle and stays centered
     &__img {
         display: block;
         width: 100%;

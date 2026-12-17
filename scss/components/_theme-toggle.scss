@@ -1,12 +1,12 @@
 @use "../abstracts" as *;
 
-// Menü butonunun solunda duran açık/koyu tema düğmesi
+// Light/dark theme button to the left of the menu button
 .theme-toggle {
     position: fixed;
     top: 7rem;
     right: 15rem;
     z-index: 2000;
-    display: none; // JS yoksa işlevsiz olduğu için gizli
+    display: none; // hidden because it does nothing without JS
     place-items: center;
     width: 5rem;
     height: 5rem;

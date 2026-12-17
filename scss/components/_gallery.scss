@@ -1,6 +1,6 @@
 @use "../abstracts" as *;
 
-// 1 büyük + 2 küçük fotoğraf; tablette alt alta
+// 1 large + 2 small photos; stacked on tablets
 .gallery {
     display: grid;
     grid-template-columns: 2fr 1fr;

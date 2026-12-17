@@ -1,7 +1,7 @@
 @use "../abstracts" as *;
 
 .navigation {
-    // Gizli ama klavyeyle (Tab + Space) açılabilir
+    // Hidden, but can be opened with the keyboard (Tab + Space)
     &__checkbox {
         @include visually-hidden;
     }
@@ -65,7 +65,7 @@
         height: 100vh;
         width: 0;
         opacity: 0;
-        visibility: hidden; // kapalıyken linkler Tab ile seçilemesin
+        visibility: hidden; // keeps links out of the Tab order while closed
         transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     }
 

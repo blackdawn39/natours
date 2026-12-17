@@ -29,13 +29,13 @@ $gutter-vertical: 8rem;
 $gutter-vertical-small: 6rem;
 $gutter-horizontal: 6rem;
 
-// Link ile bir bölüme gidildiğinde içeriğin üstünde kalan boşluk
+// Space left above the content when jumping to a section through a link
 $anchor-offset: 6rem;
 $anchor-offset-small: 12rem;
-$anchor-offset-short: 3rem; // küçük laptop
+$anchor-offset-short: 3rem; // small laptop
 
-// TUR TEMALARI (ana sayfa kartları + tur detay sayfaları)
-// id: (açık renk, koyu renk, kapak görseli)
+// TOUR THEMES (home page cards + tour detail pages)
+// id: (light color, dark color, cover image)
 $tour-themes: (
     1: (
         $color-secondary-light,

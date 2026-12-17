@@ -14,7 +14,7 @@ $header-overlay: linear-gradient(
     background-position: top;
     clip-path: polygon(0 0, 100% 0, 100% 75vh, 0 100%);
 
-    // Büyük veya yüksek çözünürlüklü ekranlar: büyük görsel
+    // Large or high-resolution screens: large image
     @media only screen and (resolution >= 2dppx) and (width >= 37.5em), only screen and (width >= 75em) {
         background-image: $header-overlay, url("../img/hero.webp");
     }

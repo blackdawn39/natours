@@ -9,7 +9,7 @@
         />
         <meta name="color-scheme" content="light dark" />
 
-        <!-- Tema, sayfa çizilmeden önce uygulanır (açılışta beyaz flaş olmaz) -->
+        <!-- Set the theme before first paint (no white flash on load) -->
         <script>
             (function () {
                 var root = document.documentElement;
@@ -343,7 +343,7 @@
             <!-- STORIES -->
             <section class="section-stories" id="section-stories">
                 <div class="bg-video" aria-hidden="true">
-                    <!-- Video, bölüme yaklaşınca JS tarafından yüklenir (data-src) -->
+                    <!-- JS loads the video when the section is near (data-src) -->
                     <video
                         class="bg-video__content"
                         muted
@@ -551,7 +551,7 @@
             </div>
         </footer>
 
-        <!-- BOOKING TERMS (native <dialog>: Esc ile kapanır, odak içeride kalır) -->
+        <!-- BOOKING TERMS (native <dialog>: closes with Esc, keeps focus inside) -->
         <dialog class="popup" id="popup" aria-labelledby="popup-title">
             <div class="popup__content">
                 <div class="popup__left">

@@ -1,7 +1,7 @@
 @use "sass:list";
 @use "../abstracts" as *;
 
-// "You might also like" bölümündeki diğer tur kartları (kartın tamamı link)
+// Other tours in the "You might also like" section (the whole card is a link)
 .tour-link {
     &:link,
     &:visited {
@@ -56,7 +56,7 @@
         font-size: 1.5rem;
     }
 
-    // Her kartın alt çizgisi kendi turunun renginde
+    // Each card's bottom border uses the color of its own tour
     @each $n, $theme in $tour-themes {
         &--#{$n} {
             border-bottom: 5px solid list.nth($theme, 2);

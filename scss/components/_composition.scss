@@ -3,7 +3,7 @@
 .composition {
     position: relative;
 
-    // Tablet/telefon: üç fotoğraf yan yana küçük bir şerit
+    // Tablet/phone: the three photos form a small strip side by side
     @include respond(tab-port) {
         display: grid;
         grid-template-columns: repeat(3, 1fr);

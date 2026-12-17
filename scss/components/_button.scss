@@ -36,7 +36,7 @@
         @include focus-ring;
     }
 
-    // Beyaz buton her zaman renkli zemin üzerinde durur, temadan etkilenmez
+    // The white button always sits on a colored background, so the theme does not affect it
     &--white {
         &,
         &:link,

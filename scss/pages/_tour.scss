@@ -1,9 +1,9 @@
 @use "sass:list";
 @use "../abstracts" as *;
 
-// TUR DETAY SAYFASI
-// <body class="tour-page tour-page--N"> turun renklerini CSS değişkeni olarak tanımlar;
-// sayfadaki tüm bileşenler (itinerary, checklist, cta...) bu iki renge göre boyanır.
+// TOUR DETAIL PAGE
+// <body class="tour-page tour-page--N"> defines the tour colors as CSS variables;
+// every component on the page (itinerary, checklist, cta...) uses these two colors.
 .tour-page {
     @each $n, $theme in $tour-themes {
         &--#{$n} {
@@ -12,7 +12,7 @@
         }
     }
 
-    // Bölüm başlıkları da turun renginde
+    // Section headings use the tour colors too
     .heading-secondary {
         background-image: linear-gradient(to right, var(--tour-light), var(--tour-dark));
     }
@@ -123,7 +123,7 @@
         transition: background-color 0.3s;
     }
 
-    // Eğik header'ın altına girer
+    // Slides under the slanted header
     &--first {
         margin-top: -12vh;
         padding-top: calc(12rem + 12vh);
