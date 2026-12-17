@@ -1,0 +1,44 @@
+Natours - licence notice
+========================
+
+This repository contains work by more than one author. The licence below covers
+only part of it.
+
+1. Covered by the ISC licence
+
+   Code written by Fırat Ayer, as far as it is not taken from the course:
+   js/, tools/, data/, .github/, the tour detail pages and their styles, and the
+   additions and changes to the original page listed in README.md under
+   "Kurs versiyonundan farklar".
+
+2. NOT covered by the ISC licence
+
+   - The original Natours design, and the HTML and Sass that follow the course:
+     Jonas Schmedtmann, "Advanced CSS and Sass" course.
+     https://github.com/jonasschmedtmann/advanced-css-course
+   - Course images, logo, favicon and video (everything in img/), including the
+     versions converted to WebP or recompressed here. They come from the course
+     material and remain the property of their respective owners.
+   - The icon font css/fonts/linea-basic-10.woff: Linea by Dario Ferrando,
+     https://linea.io, under its own licence.
+
+   No rights to these parts are granted here. Ask their owners before reusing
+   them.
+
+------------------------------------------------------------------------------
+
+ISC License
+
+Copyright (c) 2026 Fırat Ayer
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
