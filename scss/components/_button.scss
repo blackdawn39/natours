@@ -86,9 +86,9 @@
     &:visited {
         display: inline-block;
         font-size: $default-font-size;
-        color: $color-primary;
+        color: var(--color-link);
         text-decoration: none;
-        border-bottom: 1px solid $color-primary;
+        border-bottom: 1px solid currentcolor;
         padding: 3px;
         transition: all 0.2s;
     }
