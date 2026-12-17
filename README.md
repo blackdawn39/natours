@@ -18,7 +18,7 @@ Ana sayfanın tasarımı kursa aittir. Aşağıdakiler kursun [final sürümünd
 - **Form doğrulama**: tarayıcı baloncukları yerine alanın altında açıklayıcı hata mesajları (demo: hiçbir veri gönderilmez)
 - **Scroll reveal** animasyonları (JS kapalıysa içerik yine görünür)
 - **Modern CSS**: float yerine CSS Grid, `clamp()` ile akışkan tipografi, `@import` yerine Sass `@use` / `@forward`
-- **Araçlar**: Stylelint ve Prettier
+- **Araçlar**: Stylelint, Prettier ve her push'ta çalışan CI
 
 ## Lighthouse karşılaştırması
 
@@ -64,7 +64,7 @@ npm run build        # stylelint + sıkıştırılmış CSS + autoprefixer + tur
 npm run build:tours  # sadece tur sayfalarını yeniden üret
 npm run lint:css     # sadece stylelint
 npm run format       # prettier ile tüm dosyaları biçimlendir
-npm run format:check # biçimi kontrol et
+npm run format:check # biçimi kontrol et (CI'da da çalışır)
 ```
 
 Tema renkleri `scss/base/_root.scss` içindedir. Yeni bir renk eklemek için hem
