@@ -53,6 +53,10 @@
             background-image: linear-gradient(to right bottom, $light, $dark);
         }
 
+        &__picture--#{$n} {
+            background-image: linear-gradient(to right bottom, $light, $dark), url(list.nth($colors, 3));
+        }
+
         &__heading-span--#{$n} {
             background-image: linear-gradient(to right bottom, rgba($light, 0.85), rgba($dark, 0.85));
         }
@@ -64,24 +68,6 @@
         background-size: cover;
         background-blend-mode: screen;
         clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
-
-        &--1 {
-            background-image:
-                linear-gradient(to right bottom, $color-secondary-light, $color-secondary-dark),
-                url("../img/nat-5.webp");
-        }
-
-        &--2 {
-            background-image:
-                linear-gradient(to right bottom, $color-primary-light, $color-primary-dark),
-                url("../img/nat-6.webp");
-        }
-
-        &--3 {
-            background-image:
-                linear-gradient(to right bottom, $color-tertiary-light, $color-tertiary-dark),
-                url("../img/nat-7.webp");
-        }
     }
 
     &__heading {

@@ -46,3 +46,12 @@
     opacity: 1;
     transform: none;
 }
+
+// Sections that were never scrolled into view must still be printed
+@media print {
+    .js [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

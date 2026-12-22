@@ -52,7 +52,7 @@ Breakpoint options:
             @content;
         }
     } @else {
-        @error "Bilinmeyen breakpoint: #{$breakpoint}";
+        @error "Unknown breakpoint: #{$breakpoint}";
     }
 }
 

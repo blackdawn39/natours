@@ -81,4 +81,17 @@
         transform: scale(1);
         filter: blur(3px) brightness(80%);
     }
+
+    // Touch screens have no hover: always show the name
+    @media (hover: none) {
+        &__caption {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+
+        &__img,
+        &:hover &__img {
+            filter: brightness(65%);
+        }
+    }
 }

@@ -21,6 +21,7 @@
     --color-border: #{$color-grey-light-2};
     --color-footer-bg: #{$color-grey-dark-3};
     --color-footer-text: #{$color-grey-light-1};
+    --color-error: #b23c00;
     --color-focus: #{$color-primary-dark};
     --shadow-color: #{rgba($color-black, 0.15)};
     --video-opacity: 0.15;
@@ -43,6 +44,7 @@
     --color-border: #34383d;
     --color-footer-bg: #0e1011;
     --color-footer-text: #eceef0;
+    --color-error: #ff9a62;
     --color-focus: #{$color-primary-light};
     --shadow-color: rgb(0 0 0 / 45%);
     --video-opacity: 0.08;

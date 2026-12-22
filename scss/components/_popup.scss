@@ -95,7 +95,7 @@
         transition: all 0.2s;
 
         &:hover {
-            color: $color-primary;
+            color: var(--color-link);
             transform: rotate(90deg);
         }
 

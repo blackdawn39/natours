@@ -17,11 +17,25 @@
                 try {
                     saved = localStorage.getItem("theme");
                 } catch (e) {}
+                // Other sites on the same origin may store something else under this key
+                if (saved !== "light" && saved !== "dark") saved = null;
                 var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
                 root.dataset.theme = saved || (dark ? "dark" : "light");
                 root.classList.add("js");
             })();
         </script>
+
+        <link rel="canonical" href="https://blackdawn39.github.io/natours/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Natours" />
+        <meta property="og:title" content="Natours | Exciting tours for adventurous people" />
+        <meta
+            property="og:description"
+            content="Small-group outdoor tours for adventurous people. Hike, paddle and camp with expert local guides."
+        />
+        <meta property="og:url" content="https://blackdawn39.github.io/natours/" />
+        <meta property="og:image" content="https://blackdawn39.github.io/natours/img/hero.webp" />
+        <meta name="twitter:card" content="summary_large_image" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,13 +43,25 @@
             href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700&display=swap"
             rel="stylesheet"
         />
-        <link rel="preload" href="img/hero-small.webp" as="image" media="(max-width: 1199px)" />
-        <link rel="preload" href="img/hero.webp" as="image" media="(min-width: 1200px)" />
+        <!-- These conditions must match the .header media query, or both images are downloaded -->
+        <link
+            rel="preload"
+            href="img/hero-small.webp"
+            as="image"
+            media="(max-width: 37.49em), (max-width: 74.99em) and (max-resolution: 1.99dppx)"
+        />
+        <link
+            rel="preload"
+            href="img/hero.webp"
+            as="image"
+            media="(min-width: 75em), (min-width: 37.5em) and (min-resolution: 2dppx)"
+        />
 
         <link rel="stylesheet" href="css/style.css" />
         <link rel="icon" type="image/png" href="img/favicon.png" />
 
-        <script src="js/script.js" defer></script>
+        <!-- If the script cannot load, drop the "js" class so the reveal content is not left hidden -->
+        <script src="js/script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 
         <title>Natours | Exciting tours for adventurous people</title>
     </head>
@@ -72,7 +98,7 @@
             </nav>
         </div>
 
-        <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+        <button type="button" class="theme-toggle" aria-label="Switch to dark theme">
             <svg
                 class="theme-toggle__moon"
                 viewBox="0 0 24 24"
@@ -151,7 +177,7 @@
                     <div class="composition" data-reveal style="--reveal-delay: 0.2s">
                         <img
                             srcset="img/nat-1.webp 300w, img/nat-1-large.webp 1000w"
-                            sizes="(max-width: 56.25em) 20vw, (max-width: 37.5em) 30vw, 300px"
+                            sizes="(max-width: 37.5em) 38vw, (max-width: 56.25em) 20vw, 300px"
                             src="img/nat-1-large.webp"
                             width="1000"
                             height="667"
@@ -161,7 +187,7 @@
                         />
                         <img
                             srcset="img/nat-2.webp 300w, img/nat-2-large.webp 1000w"
-                            sizes="(max-width: 56.25em) 20vw, (max-width: 37.5em) 30vw, 300px"
+                            sizes="(max-width: 37.5em) 38vw, (max-width: 56.25em) 20vw, 300px"
                             src="img/nat-2-large.webp"
                             width="1000"
                             height="664"
@@ -171,7 +197,7 @@
                         />
                         <img
                             srcset="img/nat-3.webp 300w, img/nat-3-large.webp 1000w"
-                            sizes="(max-width: 56.25em) 20vw, (max-width: 37.5em) 30vw, 300px"
+                            sizes="(max-width: 37.5em) 38vw, (max-width: 56.25em) 20vw, 300px"
                             src="img/nat-3-large.webp"
                             width="1000"
                             height="667"
@@ -336,7 +362,7 @@
                     </div>
                 </div>
                 <div class="u-center-text u-margin-top-big">
-                    <a href="#section-book" class="btn btn--green">Discover all tours</a>
+                    <a href="#section-book" class="btn btn--green">Book your tour</a>
                 </div>
             </section>
 
@@ -352,8 +378,9 @@
                         preload="none"
                         poster="img/video-poster.webp"
                     >
-                        <source data-src="img/video.webm" type="video/webm" />
+                        <!-- mp4 first: it is the smaller file -->
                         <source data-src="img/video.mp4" type="video/mp4" />
+                        <source data-src="img/video.webm" type="video/webm" />
                     </video>
                 </div>
 
@@ -423,9 +450,9 @@
                                 <h2 class="heading-secondary">Book now!</h2>
                             </div>
 
-                            <p class="form__success" role="status" hidden></p>
+                            <p class="form__success" tabindex="-1" hidden></p>
 
-                            <form action="#" class="form" novalidate>
+                            <form action="#" class="form">
                                 <div class="form__group">
                                     <input
                                         type="text"
@@ -530,7 +557,7 @@
                             <a href="#section-about" class="footer__link">Careers</a>
                         </li>
                         <li class="footer__item">
-                            <a href="#popup" class="footer__link" data-open-popup>Privacy policy</a>
+                            <a href="#section-tours" class="footer__link">All tours</a>
                         </li>
                         <li class="footer__item">
                             <a href="#popup" class="footer__link" data-open-popup>Terms</a>

@@ -14,7 +14,7 @@ The home page design comes from the course. The following are not in the course'
 - **Dark theme**: follows the system theme and remembers the visitor's choice in `localStorage`
 - **Tour detail pages**: three pages, each with its own color theme, generated from a single JSON file (`tools/build-tours.mjs`)
 - **Accessibility**: improved text contrast and heading order, focus indicators, cards that flip on keyboard focus, native `<dialog>`, `prefers-reduced-motion` support
-- **Performance**: WebP images, lazy loading, a recompressed video that loads only when the visitor gets close to it
+- **Performance**: WebP images, lazy loading, a recompressed video that loads only when the visitor gets close to it and pauses off-screen
 - **Form validation**: clear messages below each field instead of browser bubbles (demo: no data is sent)
 - **Scroll reveal** animations (content stays visible without JavaScript)
 - **Modern CSS**: CSS Grid instead of floats, fluid typography with `clamp()`, Sass `@use` / `@forward` instead of `@import`
@@ -86,7 +86,8 @@ Theme colors are in `scss/base/_root.scss`. To add a new color, add it to both t
 
 1. Add a new entry to `data/tours.json` (`id` 4, 5...).
 2. Add its colors and cover image to the `$tour-themes` map in `scss/abstracts/_variables.scss`.
-3. Run `npm run build`.
+3. Add its card to the "TOURS" section of `index.html` (the home page is not generated).
+4. Run `npm run build`.
 
 ## License
 
