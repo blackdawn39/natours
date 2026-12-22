@@ -17,11 +17,25 @@
                 try {
                     saved = localStorage.getItem("theme");
                 } catch (e) {}
+                // Other sites on the same origin may store something else under this key
+                if (saved !== "light" && saved !== "dark") saved = null;
                 var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
                 root.dataset.theme = saved || (dark ? "dark" : "light");
                 root.classList.add("js");
             })();
         </script>
+
+        <link rel="canonical" href="https://blackdawn39.github.io/natours/tour-sea-explorer.html" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Natours" />
+        <meta property="og:title" content="The Sea Explorer | Natours" />
+        <meta
+            property="og:description"
+            content="Three easy days along a wild coastline: cliff-top trails, hidden coves and an afternoon of sea kayaking, with a cozy hotel waiting every evening."
+        />
+        <meta property="og:url" content="https://blackdawn39.github.io/natours/tour-sea-explorer.html" />
+        <meta property="og:image" content="https://blackdawn39.github.io/natours/img/nat-5.webp" />
+        <meta name="twitter:card" content="summary_large_image" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +48,8 @@
         <link rel="stylesheet" href="css/style.css" />
         <link rel="icon" type="image/png" href="img/favicon.png" />
 
-        <script src="js/script.js" defer></script>
+        <!-- If the script cannot load, drop the "js" class so the reveal content is not left hidden -->
+        <script src="js/script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 
         <title>The Sea Explorer | Natours</title>
     </head>
@@ -79,7 +94,7 @@
             </nav>
         </div>
 
-        <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+        <button type="button" class="theme-toggle" aria-label="Switch to dark theme">
             <svg
                 class="theme-toggle__moon"
                 viewBox="0 0 24 24"
@@ -298,44 +313,38 @@
                     <h2 class="heading-secondary">You might also like</h2>
                 </div>
                 <div class="row grid grid--2-cols">
-                    <a
-                        href="tour-forest-hiker.html"
-                        class="tour-link tour-link--2"
-                        data-reveal
-                        style="--reveal-delay: 0s"
-                    >
-                        <img
-                            src="img/nat-6.webp"
-                            alt=""
-                            class="tour-link__img"
-                            width="1000"
-                            height="667"
-                            loading="lazy"
-                        />
-                        <div class="tour-link__body">
-                            <h3 class="tour-link__name">The Forest Hiker</h3>
-                            <p class="tour-link__meta">7 days &middot; Medium &middot; from $600</p>
-                        </div>
-                    </a>
-                    <a
-                        href="tour-snow-adventurer.html"
-                        class="tour-link tour-link--3"
-                        data-reveal
-                        style="--reveal-delay: 0.15s"
-                    >
-                        <img
-                            src="img/nat-7.webp"
-                            alt=""
-                            class="tour-link__img"
-                            width="1000"
-                            height="667"
-                            loading="lazy"
-                        />
-                        <div class="tour-link__body">
-                            <h3 class="tour-link__name">The Snow Adventurer</h3>
-                            <p class="tour-link__meta">5 days &middot; Hard &middot; from $900</p>
-                        </div>
-                    </a>
+                    <div data-reveal style="--reveal-delay: 0s">
+                        <a href="tour-forest-hiker.html" class="tour-link tour-link--2">
+                            <img
+                                src="img/nat-6.webp"
+                                alt=""
+                                class="tour-link__img"
+                                width="1000"
+                                height="667"
+                                loading="lazy"
+                            />
+                            <div class="tour-link__body">
+                                <h3 class="tour-link__name">The Forest Hiker</h3>
+                                <p class="tour-link__meta">7 days &middot; Medium &middot; from $600</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div data-reveal style="--reveal-delay: 0.15s">
+                        <a href="tour-snow-adventurer.html" class="tour-link tour-link--3">
+                            <img
+                                src="img/nat-7.webp"
+                                alt=""
+                                class="tour-link__img"
+                                width="1000"
+                                height="667"
+                                loading="lazy"
+                            />
+                            <div class="tour-link__body">
+                                <h3 class="tour-link__name">The Snow Adventurer</h3>
+                                <p class="tour-link__meta">5 days &middot; Hard &middot; from $900</p>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </section>
         </main>

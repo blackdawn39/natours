@@ -12,6 +12,13 @@ html {
     // 1rem = 10px. All sizes use rem, so the whole site scales at each breakpoint.
     font-size: 62.5%;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable; // no sideways jump when scrolling is locked
+
+    // The page behind an open popup or menu must not scroll
+    &:has(.popup[open]),
+    &:has(.navigation__checkbox:checked) {
+        overflow: hidden;
+    }
 
     @include respond(tab-land) {
         font-size: 56.25%; // 1rem = 9px

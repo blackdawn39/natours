@@ -54,12 +54,12 @@
         &,
         &:link,
         &:visited {
-            background-color: $color-primary;
+            background-color: $color-primary-text;
             color: $color-white;
         }
 
         &::after {
-            background-color: $color-primary;
+            background-color: $color-primary-text;
         }
     }
 
@@ -94,7 +94,7 @@
     }
 
     &:hover {
-        background-color: $color-primary;
+        background-color: $color-primary-text;
         color: $color-white;
         box-shadow: 0 1rem 2rem var(--shadow-color);
         transform: translateY(-2px);

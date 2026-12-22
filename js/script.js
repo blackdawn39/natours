@@ -42,9 +42,14 @@ if (popup) {
         });
     });
 
-    // A click on the dialog itself (not its content) is a click on the backdrop
+    // A click on the dialog itself (not its content) is a click on the backdrop.
+    // The press must start there too: selecting text and releasing outside must not close it.
+    let pressedBackdrop = false;
+    popup.addEventListener("pointerdown", (e) => {
+        pressedBackdrop = e.target === popup;
+    });
     popup.addEventListener("click", (e) => {
-        if (e.target === popup) popup.close();
+        if (e.target === popup && pressedBackdrop) popup.close();
     });
 
     document.querySelectorAll("[data-close-popup]").forEach((link) => {
@@ -58,11 +63,20 @@ if (popup) {
    Follows the system theme until the user makes a choice.
 ------------------------------------------------------------------- */
 const themeToggle = document.querySelector(".theme-toggle");
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function getSavedTheme() {
+    try {
+        const saved = localStorage.getItem("theme");
+        return saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+        return null; // localStorage may be unavailable in private windows
+    }
+}
 
 function updateThemeButton() {
     if (!themeToggle) return;
     const isDark = root.dataset.theme === "dark";
-    themeToggle.setAttribute("aria-pressed", String(isDark));
     themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
 }
 
@@ -82,14 +96,20 @@ themeToggle?.addEventListener("click", () => {
     setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
 });
 
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-    let saved = null;
-    try {
-        saved = localStorage.getItem("theme");
-    } catch {
-        /* ignore */
-    }
-    if (!saved) setTheme(e.matches ? "dark" : "light", false);
+function syncTheme() {
+    setTheme(getSavedTheme() ?? (systemDark.matches ? "dark" : "light"), false);
+}
+
+systemDark.addEventListener("change", () => {
+    if (!getSavedTheme()) syncTheme();
+});
+
+// The theme may have changed in another tab, or on another page before the Back button
+window.addEventListener("storage", (e) => {
+    if (e.key === "theme") syncTheme();
+});
+window.addEventListener("pageshow", (e) => {
+    if (e.persisted && getSavedTheme()) syncTheme();
 });
 
 updateThemeButton();
@@ -118,7 +138,8 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
 
 /* ------------------------------------------------------------------
    5. LAZY VIDEO
-   The background video (~2 MB) is downloaded only near the Stories section.
+   The background video (~2 MB) is downloaded only near the Stories section and
+   paused away from it. With reduced motion only the poster is shown.
 ------------------------------------------------------------------- */
 const video = document.querySelector(".bg-video__content");
 
@@ -128,22 +149,25 @@ function loadVideo() {
         source.removeAttribute("data-src");
     });
     video.load();
-    if (!prefersReducedMotion) video.play().catch(() => {});
 }
 
-if (video) {
+if (video && !prefersReducedMotion) {
     if ("IntersectionObserver" in window) {
         const videoObserver = new IntersectionObserver(
-            (entries, observer) => {
-                if (!entries[0].isIntersecting) return;
-                loadVideo();
-                observer.disconnect();
+            (entries) => {
+                if (!entries.at(-1).isIntersecting) {
+                    video.pause();
+                    return;
+                }
+                if (video.querySelector("source[data-src]")) loadVideo();
+                video.play().catch(() => {});
             },
             { rootMargin: "300px" },
         );
         videoObserver.observe(video);
     } else {
         loadVideo();
+        video.play().catch(() => {});
     }
 }
 
@@ -172,9 +196,15 @@ const messages = {
 function getErrorMessage(field) {
     const { validity } = field;
     const fieldMessages = messages[field.name] || {};
-    for (const key of ["valueMissing", "tooShort", "typeMismatch"]) {
-        if (validity[key]) return fieldMessages[key] || field.validationMessage;
-    }
+
+    // The browser counts spaces as characters, so text is checked again without them
+    const length = field.value.trim().length;
+    const valueMissing = validity.valueMissing || length === 0;
+    const tooShort = length < field.minLength; // minLength is -1 when not set
+
+    if (valueMissing) return fieldMessages.valueMissing;
+    if (tooShort) return fieldMessages.tooShort;
+    if (validity.typeMismatch) return fieldMessages.typeMismatch;
     return "";
 }
 
@@ -191,6 +221,9 @@ function validateField(field) {
 }
 
 if (form) {
+    // Set here, not in the HTML, so the browser still validates when JS is off
+    form.noValidate = true;
+
     const fields = [
         form.elements.namedItem("name"),
         form.elements.namedItem("email"),
@@ -217,10 +250,12 @@ if (form) {
         }
 
         // Demo site: form data is never sent or saved
-        const name = form.elements.namedItem("name").value.trim().split(" ")[0];
+        const name = form.elements.namedItem("name").value.trim().split(/\s+/)[0];
         successMessage.textContent = `Thank you, ${name}! This is a demo site, so no booking was made and your details were not sent or saved.`;
         successMessage.hidden = false;
         form.hidden = true;
         form.reset();
+        // The focused button is now hidden: move focus so the message is announced
+        successMessage.focus();
     });
 }

@@ -4,6 +4,10 @@
     // Hidden, but can be opened with the keyboard (Tab + Space)
     &__checkbox {
         @include visually-hidden;
+
+        // Fixed: otherwise focusing it scrolls the page to the top
+        position: fixed;
+        top: 0;
     }
 
     &__button {
@@ -65,20 +69,19 @@
         height: 100vh;
         width: 0;
         opacity: 0;
+        overflow: hidden auto; // short screens (phone in landscape)
         visibility: hidden; // keeps links out of the Tab order while closed
         transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     }
 
     &__list {
-        @include abs-center;
-
+        display: grid;
+        align-content: center;
+        gap: 1rem;
+        min-height: 100%;
+        padding: 1rem;
         list-style: none;
         text-align: center;
-        width: 100%;
-    }
-
-    &__item {
-        margin: 1rem;
     }
 
     &__link {
@@ -105,7 +108,7 @@
         &:active,
         &:focus-visible {
             background-position: 100%;
-            color: $color-primary;
+            color: $color-primary-text;
             transform: translateX(1rem);
             outline: none;
         }
@@ -114,6 +117,11 @@
     // FUNCTIONALITY
     &__checkbox:checked ~ &__background {
         transform: scale(80);
+
+        // Ultrawide and 4K screens: the circle must still reach the far corner
+        @media only screen and (width >= 160em) {
+            transform: scale(160);
+        }
     }
 
     &__checkbox:checked ~ &__nav {
